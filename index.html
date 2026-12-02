@@ -1,0 +1,3652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindful Meals — Daily Meal Planner</title>
+    <meta
+      name="description"
+      content="A pastel, playful single-day mindful meal planner with daily affirmations, completion stars, substitution sticky notes, and downloadable PDF export."
+    />
+    <meta property="og:title" content="Mindful Meals — Daily Meal Planner" />
+    <meta
+      property="og:description"
+      content="A pastel, playful single-day mindful meal planner with daily affirmations, completion stars, substitution sticky notes, and downloadable PDF export."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #faf7f2;
+        --bg-sheet: #ffffff;
+        --ink-primary: #2b2436;
+        --ink-secondary: #5c536b;
+        --ink-muted: #766d85;
+        --border-soft: rgba(43, 36, 54, 0.09);
+        --shadow-sheet: 0 20px 50px -16px rgba(68, 52, 89, 0.14),
+          0 4px 16px -4px rgba(68, 52, 89, 0.06);
+        --shadow-card: 0 10px 24px -10px rgba(68, 52, 89, 0.12),
+          0 2px 6px -1px rgba(68, 52, 89, 0.05);
+        --shadow-sticky: 0 14px 28px -8px rgba(120, 92, 18, 0.24),
+          0 4px 10px -2px rgba(120, 92, 18, 0.12);
+        --font-display: 'Fredoka', ui-rounded, 'SF Pro Rounded', 'Trebuchet MS', sans-serif;
+        --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+        /* Pastel Block Palette */
+        --breakfast-bg: #ffefe5;
+        --breakfast-border: #f5c3a6;
+        --breakfast-ink: #8b3f1c;
+
+        --am-snack-bg: #e7f9f0;
+        --am-snack-border: #9be0be;
+        --am-snack-ink: #1a6343;
+
+        --lunch-bg: #e8f2ff;
+        --lunch-border: #a4c8f7;
+        --lunch-ink: #1f4c87;
+
+        --pm-snack-bg: #fff9db;
+        --pm-snack-border: #edd06d;
+        --pm-snack-ink: #73560b;
+
+        --dinner-bg: #f2ebff;
+        --dinner-border: #c9b0f7;
+        --dinner-ink: #513187;
+
+        --hs-snack-bg: #ffeaf1;
+        --hs-snack-border: #f4acc2;
+        --hs-snack-ink: #842b49;
+
+        --sticky-bg: #fef08a;
+        --sticky-top: #fde047;
+        --sticky-border: #eab308;
+        --sticky-ink: #422006;
+
+        --star-active: #f59e0b;
+        --star-active-fill: #fbbf24;
+        --slider-track-rest: rgba(43, 36, 54, 0.12);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: var(--font-body);
+        color: var(--ink-primary);
+        background-color: #fff2f6;
+        background-image: linear-gradient(
+          135deg,
+          #ffdbe6 0%,
+          #ffe7d1 18%,
+          #fff7cf 36%,
+          #dcf8e8 54%,
+          #dcedff 74%,
+          #e8dcff 90%,
+          #f8dcf4 100%
+        );
+        background-attachment: fixed;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid #6d4aff;
+        outline-offset: 2px;
+      }
+
+      .app-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 20px 44px;
+      }
+
+      /* Single-Day Planner Sheet */
+      .planner-sheet {
+        background: linear-gradient(
+          135deg,
+          #f6e1f8 0%,
+          #ebe2ff 16%,
+          #e0eeff 34%,
+          #e1f8ec 52%,
+          #fff6d9 70%,
+          #ffebd9 86%,
+          #ffe1ec 100%
+        );
+        border-radius: 30px;
+        box-shadow: var(--shadow-sheet);
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      /* Informative Header */
+      .planner-header {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 91% 20%, #ffffff 0px, #ffffff 1.8px, rgba(139, 92, 246, 0.26) 3.2px, transparent 5px),
+          radial-gradient(circle at 84% 34%, #ffffff 0px, #ffffff 1.4px, rgba(139, 92, 246, 0.22) 2.6px, transparent 4.2px),
+          radial-gradient(circle at 76% 16%, #ffffff 0px, #ffffff 2px, rgba(139, 92, 246, 0.28) 3.5px, transparent 5.5px),
+          radial-gradient(circle at 95% 44%, #ffffff 0px, #ffffff 1.5px, rgba(139, 92, 246, 0.22) 2.8px, transparent 4.5px),
+          radial-gradient(circle at 65% 24%, #ffffff 0px, #ffffff 1.3px, rgba(139, 92, 246, 0.2) 2.5px, transparent 4px),
+          radial-gradient(circle at 55% 15%, #ffffff 0px, #ffffff 1.7px, rgba(139, 92, 246, 0.24) 3px, transparent 4.8px),
+          linear-gradient(135deg, #fbe8f1 0%, #ebe3ff 52%, #dfeeff 100%);
+        border: 1px solid rgba(139, 92, 246, 0.16);
+        border-radius: 22px;
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        box-shadow: 0 6px 20px -10px rgba(93, 63, 158, 0.14);
+      }
+
+      .header-top,
+      .header-controls {
+        position: relative;
+        z-index: 1;
+      }
+
+      .header-sparkle {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+        fill: #ffffff;
+        stroke: rgba(109, 74, 255, 0.28);
+        stroke-width: 0.7;
+        filter: drop-shadow(0 0 3px rgba(109, 74, 255, 0.34))
+          drop-shadow(0 0 5px rgba(255, 255, 255, 0.95));
+        animation: starTwinkle 4.6s ease-in-out infinite alternate;
+      }
+
+      .header-sparkle--1 { top: 12px; right: 27%; width: 12px; height: 12px; animation-delay: -0.7s; }
+      .header-sparkle--2 { top: 26px; right: 41%; width: 9px; height: 9px; animation-delay: -2.1s; }
+      .header-sparkle--3 { top: 14px; left: 43%; width: 10px; height: 10px; animation-delay: -1.4s; }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #fff3eb 0%, #ffe1cf 100%);
+        border: 1.5px solid #f6bfa0;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 14px -4px rgba(235, 145, 108, 0.35);
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        line-height: 1.1;
+      }
+
+      .datetime-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .meta-sep {
+        color: #b7adc6;
+        user-select: none;
+      }
+
+      .live-time {
+        color: var(--ink-primary);
+        font-weight: 700;
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-top: 12px;
+        border-top: 1px solid rgba(43, 36, 54, 0.08);
+      }
+
+      .affirmation-block {
+        flex: 1 1 380px;
+        min-width: 0;
+      }
+
+      .affirmation-kicker {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #6b4e9b;
+        margin-bottom: 3px;
+      }
+
+      .affirmation-text {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 500;
+        color: var(--ink-primary);
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+
+      .day-nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        max-width: 100%;
+        flex-shrink: 0;
+      }
+
+      .nav-btn {
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(43, 36, 54, 0.12);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink-primary);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 3px 10px -4px rgba(43, 36, 54, 0.12);
+        transition: transform 160ms var(--ease-out), background-color 160ms ease,
+          box-shadow 160ms ease;
+      }
+
+      .nav-btn:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px -4px rgba(43, 36, 54, 0.16);
+      }
+
+      .nav-btn:active {
+        transform: scale(0.97);
+      }
+
+      .date-picker-input {
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(43, 36, 54, 0.12);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink-primary);
+        font-size: 0.875rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+      }
+
+      /* 6 Horizontal Meal & Snack Sections */
+      .planner-sections {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .meal-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .meal-block {
+        position: relative;
+        flex: 1 1 0%;
+        min-width: 0;
+        max-width: 100%;
+        border-radius: 22px;
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border: 1.5px solid transparent;
+        box-shadow: var(--shadow-card);
+        transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
+      }
+
+      /* Meal blocks are thicker than snack blocks */
+      .meal-row[data-kind="meal"] .meal-block {
+        min-height: 146px;
+        padding: 18px 22px;
+      }
+
+      .meal-row[data-kind="snack"] .meal-block {
+        min-height: 98px;
+        padding: 13px 20px;
+      }
+
+      /* Wide variety of pastel colors per section */
+      .meal-row[data-id="breakfast"] .meal-block {
+        background: var(--breakfast-bg);
+        border-color: var(--breakfast-border);
+      }
+      .meal-row[data-id="breakfast"] .section-title {
+        color: var(--breakfast-ink);
+      }
+
+      .meal-row[data-id="am-snack"] .meal-block {
+        background: var(--am-snack-bg);
+        border-color: var(--am-snack-border);
+      }
+      .meal-row[data-id="am-snack"] .section-title {
+        color: var(--am-snack-ink);
+      }
+
+      .meal-row[data-id="lunch"] .meal-block {
+        background: var(--lunch-bg);
+        border-color: var(--lunch-border);
+      }
+      .meal-row[data-id="lunch"] .section-title {
+        color: var(--lunch-ink);
+      }
+
+      .meal-row[data-id="pm-snack"] .meal-block {
+        background: var(--pm-snack-bg);
+        border-color: var(--pm-snack-border);
+      }
+      .meal-row[data-id="pm-snack"] .section-title {
+        color: var(--pm-snack-ink);
+      }
+
+      .meal-row[data-id="dinner"] .meal-block {
+        background: var(--dinner-bg);
+        border-color: var(--dinner-border);
+      }
+      .meal-row[data-id="dinner"] .section-title {
+        color: var(--dinner-ink);
+      }
+
+      .meal-row[data-id="hs-snack"] .meal-block {
+        background: var(--hs-snack-bg);
+        border-color: var(--hs-snack-border);
+      }
+      .meal-row[data-id="hs-snack"] .section-title {
+        color: var(--hs-snack-ink);
+      }
+
+      .block-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 10px;
+        flex-wrap: wrap;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .meal-row[data-kind="snack"] .section-title {
+        font-size: 1rem;
+      }
+
+      .section-kind-label {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .block-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+
+      .completed-caption {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #9a5b04;
+        display: none;
+      }
+
+      .meal-row.is-completed .completed-caption {
+        display: inline;
+      }
+
+      .skipped-caption {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #be123c;
+        display: none;
+      }
+
+      .meal-row.is-skipped .skipped-caption {
+        display: inline;
+      }
+
+      .liquids-caption {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #0369a1;
+        display: none;
+      }
+
+      .meal-row.is-liquids .liquids-caption {
+        display: inline;
+      }
+
+      .sub-btn {
+        min-height: 34px;
+        padding: 5px 11px;
+        border-radius: 10px;
+        border: 1px solid rgba(43, 36, 54, 0.14);
+        background: rgba(255, 255, 255, 0.86);
+        color: var(--ink-primary);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 3px 8px -3px rgba(43, 36, 54, 0.14);
+        transition: transform 150ms var(--ease-out), background-color 150ms ease,
+          border-color 150ms ease;
+      }
+
+      .sub-btn:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      .sub-btn:active {
+        transform: scale(0.97);
+      }
+
+      .sub-btn[aria-pressed="true"] {
+        background: #fef08a;
+        border-color: #ca8a04;
+        color: #422006;
+      }
+
+      /* 5-Face Minimalist Mood Tracker (Compressed) */
+      .mood-tracker {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .mood-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-right: 1px;
+      }
+
+      .mood-faces {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      }
+
+      .mood-face-btn {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        min-height: 30px;
+        padding: 0;
+        border-radius: 9px;
+        border: 1.5px solid rgba(43, 36, 54, 0.11);
+        background: rgba(255, 255, 255, 0.72);
+        color: #766d85;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 160ms var(--ease-out), background-color 160ms ease,
+          border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .mood-face-btn:hover {
+        transform: translateY(-1px) scale(1.06);
+        background: #ffffff;
+        color: var(--ink-primary);
+        border-color: rgba(43, 36, 54, 0.25);
+      }
+
+      .mood-face-btn:active {
+        transform: scale(0.94);
+      }
+
+      .mood-face-btn svg {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .mood-face-btn[aria-pressed="true"] {
+        transform: scale(1.06);
+        box-shadow: 0 3px 10px -4px rgba(43, 36, 54, 0.22);
+      }
+
+      .mood-face-btn[data-mood="1"][aria-pressed="true"] {
+        background: #e0e7ff;
+        border-color: #6366f1;
+        color: #3730a3;
+      }
+
+      .mood-face-btn[data-mood="2"][aria-pressed="true"] {
+        background: #e0f2fe;
+        border-color: #0ea5e9;
+        color: #0369a1;
+      }
+
+      .mood-face-btn[data-mood="3"][aria-pressed="true"] {
+        background: #fef3c7;
+        border-color: #eab308;
+        color: #854d0e;
+      }
+
+      .mood-face-btn[data-mood="4"][aria-pressed="true"] {
+        background: #d1fae5;
+        border-color: #10b981;
+        color: #047857;
+      }
+
+      .mood-face-btn[data-mood="5"][aria-pressed="true"] {
+        background: #ffe4e6;
+        border-color: #f43f5e;
+        color: #be123c;
+      }
+
+      .mood-selected-text {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-secondary);
+        margin-left: 1px;
+        white-space: nowrap;
+      }
+
+      /* Completion Slider Next to Mood Tracker (Compressed) */
+      .completion-tracker {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 32px;
+        flex-shrink: 0;
+      }
+
+      .completion-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .completion-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 68px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(43, 36, 54, 0.12);
+        cursor: pointer;
+        outline: none;
+        transition: filter 150ms ease;
+      }
+
+      .completion-slider:hover {
+        filter: brightness(0.98);
+      }
+
+      .completion-slider:focus-visible {
+        outline: 3px solid #6d4aff;
+        outline-offset: 4px;
+      }
+
+      .completion-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2px solid #8b5cf6;
+        box-shadow: 0 2px 5px rgba(109, 74, 255, 0.32);
+        cursor: pointer;
+        transition: transform 140ms var(--ease-out);
+      }
+
+      .completion-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.14);
+      }
+
+      .completion-slider::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2px solid #8b5cf6;
+        box-shadow: 0 2px 5px rgba(109, 74, 255, 0.32);
+        cursor: pointer;
+        transition: transform 140ms var(--ease-out);
+      }
+
+      .completion-value {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+        font-variant-numeric: tabular-nums;
+        min-width: 31px;
+        text-align: right;
+      }
+
+      .block-fields {
+        display: flex;
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .field-group--plan {
+        flex: 1.45;
+      }
+
+      .field-group--notes {
+        flex: 1;
+      }
+
+      .field-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        padding-left: 2px;
+      }
+
+      .meal-textarea,
+      .notes-textarea {
+        width: 100%;
+        border: 1px solid rgba(43, 36, 54, 0.1);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.72);
+        padding: 10px 14px;
+        color: var(--ink-primary);
+        font-size: 0.94rem;
+        line-height: 1.45;
+        resize: vertical;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .notes-textarea {
+        background: rgba(255, 255, 255, 0.56);
+        font-size: 0.9rem;
+      }
+
+      .meal-row[data-kind="meal"] .meal-textarea,
+      .meal-row[data-kind="meal"] .notes-textarea {
+        min-height: 74px;
+      }
+
+      .meal-row[data-kind="snack"] .meal-textarea,
+      .meal-row[data-kind="snack"] .notes-textarea {
+        min-height: 46px;
+        resize: none;
+      }
+
+      .meal-textarea:focus,
+      .notes-textarea:focus {
+        background: #ffffff;
+        border-color: rgba(109, 74, 255, 0.45);
+        outline: none;
+      }
+
+      .meal-textarea::placeholder,
+      .notes-textarea::placeholder {
+        color: #827892;
+      }
+
+      /* Sticky Note Overlay for Substitutions */
+      .sticky-note {
+        position: absolute;
+        inset: 10px 14px;
+        z-index: 5;
+        background: linear-gradient(180deg, var(--sticky-top) 0%, var(--sticky-bg) 22%);
+        border: 1.5px solid var(--sticky-border);
+        border-radius: 16px;
+        padding: 12px 16px;
+        box-shadow: var(--shadow-sticky);
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        transform: rotate(-0.6deg);
+        animation: stickyDrop 190ms var(--ease-out);
+      }
+
+      .meal-block.is-substituted .sticky-note {
+        display: flex;
+      }
+
+      .meal-block.is-substituted.is-retracted .sticky-note {
+        position: static;
+        transform: none;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        padding: 7px 12px;
+        border-radius: 13px;
+        box-shadow: 0 6px 14px -6px rgba(120, 92, 18, 0.22);
+        animation: none;
+        cursor: pointer;
+      }
+
+      .meal-block.is-substituted.is-retracted .sticky-note::after {
+        display: none;
+      }
+
+      .meal-block.is-substituted.is-retracted .sticky-input {
+        display: none;
+      }
+
+      .sticky-note::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 22px;
+        height: 22px;
+        background: linear-gradient(
+          135deg,
+          rgba(234, 179, 8, 0.35) 50%,
+          rgba(255, 255, 255, 0.65) 50%
+        );
+        border-bottom-right-radius: 14px;
+        pointer-events: none;
+      }
+
+      .sticky-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .sticky-title-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .sticky-label {
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--sticky-ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .sticky-preview {
+        display: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #713f12;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+
+      .meal-block.is-substituted.is-retracted .sticky-preview {
+        display: inline-block;
+      }
+
+      .sticky-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .sticky-retract-btn,
+      .sticky-close-btn {
+        min-height: 32px;
+        padding: 4px 11px;
+        border-radius: 10px;
+        border: 1px solid rgba(66, 32, 6, 0.22);
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--sticky-ink);
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background-color 140ms ease, transform 140ms var(--ease-out);
+      }
+
+      .sticky-retract-btn:hover,
+      .sticky-close-btn:hover {
+        background: #ffffff;
+      }
+
+      .sticky-retract-btn:active,
+      .sticky-close-btn:active {
+        transform: scale(0.96);
+      }
+
+      .retract-chevron {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        stroke-width: 2.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        transition: transform 160ms var(--ease-out);
+      }
+
+      .meal-block.is-substituted.is-retracted .retract-chevron {
+        transform: rotate(180deg);
+      }
+
+      .sticky-input {
+        width: 100%;
+        flex: 1;
+        min-height: 36px;
+        border: 1px dashed rgba(161, 98, 7, 0.45);
+        border-radius: 10px;
+        background: rgba(255, 253, 232, 0.82);
+        padding: 8px 12px;
+        color: var(--sticky-ink);
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.4;
+        resize: none;
+      }
+
+      .sticky-input:focus {
+        outline: none;
+        background: #fffef2;
+        border-style: solid;
+        border-color: #a16207;
+      }
+
+      /* Side Control Column Next to Each Box: Star + 🚫 + 🥛 Selector */
+      .row-side-icons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+
+      /* Star Completion Button Next to Each Box */
+      .star-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(43, 36, 54, 0.12);
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 12px -5px rgba(43, 36, 54, 0.16);
+        transition: transform 170ms var(--ease-out), background-color 170ms ease,
+          border-color 170ms ease, box-shadow 170ms ease;
+      }
+
+      .star-btn:hover {
+        transform: translateY(-2px) scale(1.04);
+        border-color: #eab308;
+        box-shadow: 0 10px 18px -6px rgba(234, 179, 8, 0.28);
+      }
+
+      .star-btn:active {
+        transform: scale(0.93);
+      }
+
+      .star-btn[aria-pressed="true"] {
+        background: #fffbeb;
+        border-color: var(--star-active);
+        box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.42);
+      }
+
+      .star-icon {
+        width: 19px;
+        height: 19px;
+        fill: transparent;
+        stroke: #9d93ab;
+        stroke-width: 2;
+        stroke-linejoin: round;
+        transition: fill 170ms ease, stroke 170ms ease, transform 180ms var(--ease-out);
+      }
+
+      .star-btn[aria-pressed="true"] .star-icon {
+        fill: var(--star-active-fill);
+        stroke: #d97706;
+        transform: scale(1.12);
+      }
+
+      /* 🚫 Skipped Button Underneath the Star Icon */
+      .skip-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(43, 36, 54, 0.12);
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 12px -5px rgba(43, 36, 54, 0.14);
+        transition: transform 170ms var(--ease-out), background-color 170ms ease,
+          border-color 170ms ease, box-shadow 170ms ease;
+      }
+
+      .skip-btn:hover {
+        transform: translateY(-1px) scale(1.04);
+        border-color: #fb7185;
+        box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.24);
+      }
+
+      .skip-btn:active {
+        transform: scale(0.93);
+      }
+
+      .skip-btn[aria-pressed="true"] {
+        background: #ffe4e6;
+        border-color: #e11d48;
+        box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.36);
+      }
+
+      .skip-icon {
+        width: 19px;
+        height: 19px;
+        fill: transparent;
+        stroke: #9d93ab;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        transition: stroke 170ms ease, transform 180ms var(--ease-out);
+      }
+
+      .skip-btn[aria-pressed="true"] .skip-icon {
+        stroke: #e11d48;
+        transform: scale(1.1);
+      }
+
+      /* 🥛 Liquids-Only Button Underneath the Skipped Icon */
+      .liquids-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(43, 36, 54, 0.12);
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 12px -5px rgba(43, 36, 54, 0.14);
+        transition: transform 170ms var(--ease-out), background-color 170ms ease,
+          border-color 170ms ease, box-shadow 170ms ease;
+      }
+
+      .liquids-btn:hover {
+        transform: translateY(-1px) scale(1.04);
+        border-color: #38bdf8;
+        box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.24);
+      }
+
+      .liquids-btn:active {
+        transform: scale(0.93);
+      }
+
+      .liquids-btn[aria-pressed="true"] {
+        background: #e0f2fe;
+        border-color: #0284c7;
+        box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.36);
+      }
+
+      .liquids-icon {
+        width: 19px;
+        height: 19px;
+        transition: transform 180ms var(--ease-out);
+      }
+
+      .liquids-icon .glass-outline {
+        fill: transparent;
+        stroke: #9d93ab;
+        stroke-width: 1.9;
+        stroke-linejoin: round;
+        transition: stroke 170ms ease, fill 170ms ease;
+      }
+
+      .liquids-icon .milk-fill {
+        fill: rgba(157, 147, 171, 0.18);
+        stroke: #9d93ab;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        transition: fill 170ms ease, stroke 170ms ease;
+      }
+
+      .liquids-btn[aria-pressed="true"] .liquids-icon {
+        transform: scale(1.1);
+      }
+
+      .liquids-btn[aria-pressed="true"] .liquids-icon .glass-outline {
+        fill: rgba(255, 255, 255, 0.85);
+        stroke: #0284c7;
+      }
+
+      .liquids-btn[aria-pressed="true"] .liquids-icon .milk-fill {
+        fill: #ffffff;
+        stroke: #0284c7;
+      }
+
+      /* Footer Download Section */
+      .planner-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-soft);
+      }
+
+      .progress-summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .footer-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-secondary {
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 15px;
+        border: 1px solid rgba(43, 36, 54, 0.14);
+        background: #f8f6fb;
+        color: var(--ink-primary);
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms ease, transform 150ms var(--ease-out);
+      }
+
+      .btn-secondary:hover {
+        background: #efeaf7;
+      }
+
+      .btn-secondary.confirming {
+        background: #ffe4e8;
+        border-color: #e11d48;
+        color: #881337;
+      }
+
+      .btn-download-pdf {
+        min-height: 46px;
+        padding: 11px 24px;
+        border-radius: 16px;
+        border: none;
+        background: linear-gradient(135deg, #6d4aff 0%, #8b5cf6 52%, #ec4899 100%);
+        color: #ffffff;
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        box-shadow: 0 12px 24px -8px rgba(109, 74, 255, 0.48);
+        transition: transform 160ms var(--ease-out), box-shadow 160ms ease, filter 160ms ease;
+      }
+
+      .btn-download-pdf:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.05);
+        box-shadow: 0 16px 28px -8px rgba(109, 74, 255, 0.56);
+      }
+
+      .btn-download-pdf:active {
+        transform: scale(0.98);
+      }
+
+      /* Feedback Toast */
+      .toast-banner {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 16px);
+        background: #2b2436;
+        color: #ffffff;
+        padding: 11px 20px;
+        border-radius: 14px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 14px 30px -8px rgba(43, 36, 54, 0.36);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 50;
+        transition: opacity 180ms ease, transform 180ms var(--ease-out);
+      }
+
+      .toast-banner.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @keyframes stickyDrop {
+        from {
+          opacity: 0;
+          transform: translateY(-6px) rotate(-1.6deg) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) rotate(-0.6deg) scale(1);
+        }
+      }
+
+      /* Bottom Theme Toggle Bar */
+      .theme-footer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-soft);
+      }
+
+      .theme-toggle-label {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 14px;
+        border: 1px solid rgba(43, 36, 54, 0.12);
+        background: rgba(244, 240, 250, 0.9);
+      }
+
+      .theme-option-btn {
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease,
+          transform 140ms var(--ease-out);
+      }
+
+      .theme-option-btn:hover {
+        color: var(--ink-primary);
+      }
+
+      .theme-option-btn:active {
+        transform: scale(0.97);
+      }
+
+      .theme-option-btn[aria-pressed="true"] {
+        background: #ffffff;
+        color: var(--ink-primary);
+        box-shadow: 0 4px 10px -3px rgba(43, 36, 54, 0.18);
+      }
+
+      .theme-option-btn svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* =====================================================================
+       * Midnight Purples & Deep Blues Gradient Dark Theme
+       * ===================================================================== */
+      html[data-theme="dark"] {
+        --bg-canvas: #09061a;
+        --bg-sheet: #120e2b;
+        --ink-primary: #f2efff;
+        --ink-secondary: #c7bfe8;
+        --ink-muted: #9b93c7;
+        --border-soft: rgba(167, 139, 250, 0.2);
+        --shadow-sheet: 0 24px 60px -16px rgba(3, 2, 18, 0.82),
+          0 8px 24px -6px rgba(30, 27, 75, 0.55);
+        --shadow-card: 0 12px 28px -10px rgba(4, 3, 20, 0.65),
+          0 2px 8px -1px rgba(49, 46, 129, 0.28);
+        --shadow-sticky: 0 14px 30px -8px rgba(4, 3, 18, 0.72),
+          0 4px 12px -2px rgba(120, 92, 18, 0.22);
+        --slider-track-rest: rgba(167, 139, 250, 0.22);
+      }
+
+      html[data-theme="dark"] body {
+        background-color: #09061a;
+        background-image: linear-gradient(
+          135deg,
+          #080417 0%,
+          #140b36 22%,
+          #21114d 44%,
+          #131f54 68%,
+          #0c265c 86%,
+          #07112e 100%
+        );
+      }
+
+      html[data-theme="dark"] :focus-visible {
+        outline-color: #a78bfa;
+      }
+
+      html[data-theme="dark"] .planner-sheet {
+        background: linear-gradient(
+          160deg,
+          rgba(22, 15, 52, 0.94) 0%,
+          rgba(14, 20, 52, 0.96) 54%,
+          rgba(18, 12, 46, 0.95) 100%
+        );
+        border-color: rgba(167, 139, 250, 0.24);
+      }
+
+      /* Little White Stars Atmosphere (Light & Dark Modes) */
+      .night-stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 1;
+        overflow: hidden;
+        transition: opacity 280ms ease, filter 280ms ease;
+      }
+
+      .night-stars::before,
+      .night-stars::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-repeat: repeat;
+      }
+
+      .night-stars::before {
+        background-image:
+          radial-gradient(2.2px 2.2px at 24px 38px, #ffffff 65%, transparent 100%),
+          radial-gradient(1.7px 1.7px at 88px 112px, rgba(255, 255, 255, 0.94) 60%, transparent 100%),
+          radial-gradient(2.6px 2.6px at 154px 42px, #ffffff 60%, transparent 100%),
+          radial-gradient(1.8px 1.8px at 212px 168px, rgba(255, 255, 255, 0.96) 60%, transparent 100%),
+          radial-gradient(2.4px 2.4px at 276px 76px, #ffffff 60%, transparent 100%),
+          radial-gradient(1.6px 1.6px at 56px 218px, rgba(255, 255, 255, 0.92) 60%, transparent 100%),
+          radial-gradient(2.2px 2.2px at 192px 254px, #ffffff 60%, transparent 100%),
+          radial-gradient(1.9px 1.9px at 302px 218px, rgba(255, 255, 255, 0.95) 60%, transparent 100%);
+        background-size: 320px 270px;
+        filter: drop-shadow(0 0 2px rgba(93, 63, 158, 0.42))
+          drop-shadow(0 0 5px rgba(139, 92, 246, 0.24));
+      }
+
+      .night-stars::after {
+        background-image:
+          radial-gradient(2.2px 2.2px at 42px 66px, #ffffff 60%, transparent 100%),
+          radial-gradient(1.6px 1.6px at 128px 28px, rgba(255, 255, 255, 0.94) 60%, transparent 100%),
+          radial-gradient(2.8px 2.8px at 196px 124px, #ffffff 55%, transparent 100%),
+          radial-gradient(1.8px 1.8px at 244px 184px, rgba(255, 255, 255, 0.92) 60%, transparent 100%),
+          radial-gradient(2.1px 2.1px at 92px 176px, #ffffff 60%, transparent 100%),
+          radial-gradient(1.7px 1.7px at 164px 228px, rgba(255, 255, 255, 0.92) 60%, transparent 100%);
+        background-size: 270px 245px;
+        filter: drop-shadow(0 0 2px rgba(93, 63, 158, 0.42))
+          drop-shadow(0 0 5px rgba(139, 92, 246, 0.24));
+        animation: starTwinkle 5.5s ease-in-out infinite alternate;
+      }
+
+      .sparkle-star {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        fill: #ffffff;
+        stroke: rgba(109, 74, 255, 0.34);
+        stroke-width: 0.7;
+        filter: drop-shadow(0 0 2.5px rgba(93, 63, 158, 0.48))
+          drop-shadow(0 0 7px rgba(139, 92, 246, 0.32));
+        animation: starTwinkle 4.4s ease-in-out infinite alternate;
+      }
+
+      .sparkle-star--sm {
+        width: 10px;
+        height: 10px;
+        opacity: 0.9;
+      }
+
+      .sparkle-star--d1 { top: 7%; left: 5%; animation-delay: -0.6s; }
+      .sparkle-star--d2 { top: 14%; right: 6%; animation-delay: -1.8s; }
+      .sparkle-star--d3 { top: 31%; left: 3%; animation-delay: -2.9s; }
+      .sparkle-star--d4 { top: 44%; right: 4%; animation-delay: -0.9s; }
+      .sparkle-star--d5 { top: 63%; left: 6%; animation-delay: -3.4s; }
+      .sparkle-star--d6 { top: 72%; right: 7%; animation-delay: -2.1s; }
+      .sparkle-star--d7 { top: 86%; left: 9%; animation-delay: -1.2s; }
+      .sparkle-star--d8 { top: 90%; right: 9%; animation-delay: -3.8s; }
+      .sparkle-star--d9 { top: 2%; left: 34%; animation-delay: -2.5s; }
+      .sparkle-star--d10 { top: 2.5%; right: 28%; animation-delay: -1.1s; }
+      .sparkle-star--d11 { top: 23%; left: 8%; animation-delay: -1.5s; }
+      .sparkle-star--d12 { top: 54%; right: 5%; animation-delay: -2.7s; }
+
+      @keyframes starTwinkle {
+        0% {
+          opacity: 0.65;
+          transform: scale(0.94);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+
+      html[data-theme="dark"] .night-stars::before {
+        background-image:
+          radial-gradient(1.5px 1.5px at 24px 38px, rgba(255, 255, 255, 0.92) 60%, transparent 100%),
+          radial-gradient(1px 1px at 88px 112px, rgba(255, 255, 255, 0.68) 60%, transparent 100%),
+          radial-gradient(1.9px 1.9px at 154px 42px, rgba(255, 255, 255, 0.88) 55%, transparent 100%),
+          radial-gradient(1.1px 1.1px at 212px 168px, rgba(255, 255, 255, 0.72) 60%, transparent 100%),
+          radial-gradient(1.6px 1.6px at 276px 76px, rgba(255, 255, 255, 0.9) 55%, transparent 100%),
+          radial-gradient(1px 1px at 56px 218px, rgba(255, 255, 255, 0.62) 60%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 192px 254px, rgba(255, 255, 255, 0.8) 60%, transparent 100%),
+          radial-gradient(1.2px 1.2px at 302px 218px, rgba(255, 255, 255, 0.7) 60%, transparent 100%);
+        filter: none;
+      }
+
+      html[data-theme="dark"] .night-stars::after {
+        background-image:
+          radial-gradient(1.6px 1.6px at 42px 66px, rgba(255, 255, 255, 0.86) 55%, transparent 100%),
+          radial-gradient(1px 1px at 128px 28px, rgba(255, 255, 255, 0.7) 60%, transparent 100%),
+          radial-gradient(2px 2px at 196px 124px, rgba(255, 255, 255, 0.92) 50%, transparent 100%),
+          radial-gradient(1.2px 1.2px at 244px 184px, rgba(255, 255, 255, 0.68) 60%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 92px 176px, rgba(255, 255, 255, 0.8) 55%, transparent 100%),
+          radial-gradient(1.1px 1.1px at 164px 228px, rgba(255, 255, 255, 0.64) 60%, transparent 100%);
+        filter: none;
+      }
+
+      html[data-theme="dark"] .sparkle-star {
+        width: 11px;
+        height: 11px;
+        fill: rgba(255, 255, 255, 0.94);
+        stroke: none;
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.65));
+      }
+
+      html[data-theme="dark"] .sparkle-star--sm {
+        width: 8px;
+        height: 8px;
+      }
+
+      html[data-theme="dark"] .header-sparkle {
+        stroke: none;
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.72));
+      }
+
+      html[data-theme="dark"] .planner-header {
+        background:
+          radial-gradient(1.4px 1.4px at 91% 20%, rgba(255, 255, 255, 0.88) 60%, transparent 100%),
+          radial-gradient(1.1px 1.1px at 84% 34%, rgba(255, 255, 255, 0.68) 60%, transparent 100%),
+          radial-gradient(1.6px 1.6px at 76% 16%, rgba(255, 255, 255, 0.8) 55%, transparent 100%),
+          radial-gradient(1.2px 1.2px at 95% 42%, rgba(255, 255, 255, 0.72) 60%, transparent 100%),
+          radial-gradient(1px 1px at 66% 24%, rgba(255, 255, 255, 0.58) 60%, transparent 100%),
+          radial-gradient(1.3px 1.3px at 56% 15%, rgba(255, 255, 255, 0.72) 60%, transparent 100%),
+          linear-gradient(
+            135deg,
+            rgba(52, 26, 94, 0.88) 0%,
+            rgba(31, 35, 89, 0.9) 52%,
+            rgba(19, 45, 96, 0.88) 100%
+          );
+        border-color: rgba(167, 139, 250, 0.28);
+        box-shadow: 0 10px 26px -10px rgba(4, 3, 20, 0.65);
+      }
+
+      html[data-theme="dark"] .brand-mark {
+        background: linear-gradient(135deg, #321d59 0%, #1d2a63 100%);
+        border-color: rgba(244, 168, 138, 0.45);
+        box-shadow: 0 6px 16px -4px rgba(139, 92, 246, 0.4);
+      }
+
+      html[data-theme="dark"] .meta-sep {
+        color: #746ca3;
+      }
+
+      html[data-theme="dark"] .header-controls {
+        border-top-color: rgba(167, 139, 250, 0.16);
+      }
+
+      html[data-theme="dark"] .affirmation-kicker {
+        color: #c4b5fd;
+      }
+
+      html[data-theme="dark"] .nav-btn,
+      html[data-theme="dark"] .date-picker-input {
+        background: rgba(18, 20, 56, 0.88);
+        border-color: rgba(167, 139, 250, 0.28);
+        color: var(--ink-primary);
+        box-shadow: 0 4px 12px -4px rgba(4, 3, 20, 0.5);
+      }
+
+      html[data-theme="dark"] .date-picker-input {
+        color-scheme: dark;
+      }
+
+      html[data-theme="dark"] .nav-btn:hover {
+        background: rgba(44, 35, 96, 0.95);
+        border-color: rgba(196, 181, 253, 0.45);
+      }
+
+      /* 6 Meal & Snack Sections in Midnight Purple & Blue Gradients */
+      html[data-theme="dark"] .meal-row[data-id="breakfast"] .meal-block {
+        background: linear-gradient(135deg, rgba(61, 28, 92, 0.85) 0%, rgba(41, 32, 92, 0.85) 100%);
+        border-color: rgba(192, 132, 252, 0.34);
+      }
+      html[data-theme="dark"] .meal-row[data-id="breakfast"] .section-title {
+        color: #f3d5ff;
+      }
+
+      html[data-theme="dark"] .meal-row[data-id="am-snack"] .meal-block {
+        background: linear-gradient(135deg, rgba(22, 46, 94, 0.85) 0%, rgba(33, 35, 94, 0.85) 100%);
+        border-color: rgba(96, 165, 250, 0.34);
+      }
+      html[data-theme="dark"] .meal-row[data-id="am-snack"] .section-title {
+        color: #bae6fd;
+      }
+
+      html[data-theme="dark"] .meal-row[data-id="lunch"] .meal-block {
+        background: linear-gradient(135deg, rgba(24, 36, 92, 0.88) 0%, rgba(17, 57, 108, 0.86) 100%);
+        border-color: rgba(125, 211, 252, 0.34);
+      }
+      html[data-theme="dark"] .meal-row[data-id="lunch"] .section-title {
+        color: #bfdbfe;
+      }
+
+      html[data-theme="dark"] .meal-row[data-id="pm-snack"] .meal-block {
+        background: linear-gradient(135deg, rgba(49, 31, 96, 0.84) 0%, rgba(26, 44, 98, 0.84) 100%);
+        border-color: rgba(167, 139, 250, 0.34);
+      }
+      html[data-theme="dark"] .meal-row[data-id="pm-snack"] .section-title {
+        color: #ddd6fe;
+      }
+
+      html[data-theme="dark"] .meal-row[data-id="dinner"] .meal-block {
+        background: linear-gradient(135deg, rgba(44, 21, 86, 0.88) 0%, rgba(22, 29, 82, 0.88) 100%);
+        border-color: rgba(139, 92, 246, 0.38);
+      }
+      html[data-theme="dark"] .meal-row[data-id="dinner"] .section-title {
+        color: #e9d5ff;
+      }
+
+      html[data-theme="dark"] .meal-row[data-id="hs-snack"] .meal-block {
+        background: linear-gradient(135deg, rgba(57, 24, 86, 0.84) 0%, rgba(28, 31, 88, 0.84) 100%);
+        border-color: rgba(196, 181, 253, 0.32);
+      }
+      html[data-theme="dark"] .meal-row[data-id="hs-snack"] .section-title {
+        color: #f0abfc;
+      }
+
+      html[data-theme="dark"] .completed-caption {
+        color: #fcd34d;
+      }
+
+      html[data-theme="dark"] .skipped-caption {
+        color: #fda4af;
+      }
+
+      html[data-theme="dark"] .liquids-caption {
+        color: #7dd3fc;
+      }
+
+      html[data-theme="dark"] .sub-btn {
+        background: rgba(16, 19, 52, 0.86);
+        border-color: rgba(167, 139, 250, 0.28);
+        color: var(--ink-primary);
+      }
+
+      html[data-theme="dark"] .sub-btn:hover {
+        background: rgba(45, 35, 98, 0.95);
+        border-color: rgba(196, 181, 253, 0.45);
+      }
+
+      html[data-theme="dark"] .sub-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, #5b32b8 0%, #2d4ea8 100%);
+        border-color: #a78bfa;
+        color: #ffffff;
+        box-shadow: 0 4px 12px -3px rgba(139, 92, 246, 0.5);
+      }
+
+      /* Dark Mode Substitute Sticky Notes */
+      html[data-theme="dark"] .sticky-note {
+        background:
+          radial-gradient(1.5px 1.5px at 92% 24%, rgba(255, 255, 255, 0.85) 60%, transparent 100%),
+          radial-gradient(1.1px 1.1px at 85% 40%, rgba(255, 255, 255, 0.65) 60%, transparent 100%),
+          linear-gradient(165deg, #3c257a 0%, #261c5e 34%, #162861 100%);
+        border-color: rgba(167, 139, 250, 0.6);
+        box-shadow: 0 16px 34px -8px rgba(4, 3, 20, 0.85),
+          0 0 18px -4px rgba(139, 92, 246, 0.34);
+      }
+
+      html[data-theme="dark"] .meal-block.is-substituted.is-retracted .sticky-note {
+        box-shadow: 0 8px 18px -6px rgba(4, 3, 20, 0.72);
+      }
+
+      html[data-theme="dark"] .sticky-note::after {
+        background: linear-gradient(
+          135deg,
+          rgba(167, 139, 250, 0.42) 50%,
+          rgba(224, 231, 255, 0.28) 50%
+        );
+      }
+
+      html[data-theme="dark"] .sticky-label {
+        color: #f3efff;
+      }
+
+      html[data-theme="dark"] .sticky-preview {
+        color: #c7d2fe;
+      }
+
+      html[data-theme="dark"] .sticky-retract-btn,
+      html[data-theme="dark"] .sticky-close-btn {
+        border-color: rgba(196, 181, 253, 0.34);
+        background: rgba(15, 18, 52, 0.76);
+        color: #efeaff;
+      }
+
+      html[data-theme="dark"] .sticky-retract-btn:hover,
+      html[data-theme="dark"] .sticky-close-btn:hover {
+        background: rgba(49, 38, 108, 0.96);
+        border-color: rgba(221, 214, 254, 0.55);
+      }
+
+      html[data-theme="dark"] .sticky-input {
+        border-color: rgba(196, 181, 253, 0.42);
+        background: rgba(10, 12, 38, 0.66);
+        color: #f5f3ff;
+      }
+
+      html[data-theme="dark"] .sticky-input::placeholder {
+        color: #9b93c7;
+      }
+
+      html[data-theme="dark"] .sticky-input:focus {
+        background: rgba(10, 13, 42, 0.92);
+        border-color: #a78bfa;
+      }
+
+      html[data-theme="dark"] .mood-face-btn {
+        background: rgba(16, 19, 52, 0.78);
+        border-color: rgba(167, 139, 250, 0.24);
+        color: #a9a1d4;
+      }
+
+      html[data-theme="dark"] .mood-face-btn:hover {
+        background: rgba(44, 34, 96, 0.94);
+        border-color: rgba(196, 181, 253, 0.45);
+        color: #ffffff;
+      }
+
+      html[data-theme="dark"] .mood-face-btn[data-mood="1"][aria-pressed="true"] {
+        background: rgba(79, 70, 229, 0.42);
+        border-color: #818cf8;
+        color: #e0e7ff;
+      }
+
+      html[data-theme="dark"] .mood-face-btn[data-mood="2"][aria-pressed="true"] {
+        background: rgba(2, 132, 199, 0.38);
+        border-color: #38bdf8;
+        color: #e0f2fe;
+      }
+
+      html[data-theme="dark"] .mood-face-btn[data-mood="3"][aria-pressed="true"] {
+        background: rgba(202, 138, 4, 0.36);
+        border-color: #facc15;
+        color: #fef9c3;
+      }
+
+      html[data-theme="dark"] .mood-face-btn[data-mood="4"][aria-pressed="true"] {
+        background: rgba(5, 150, 105, 0.38);
+        border-color: #34d399;
+        color: #d1fae5;
+      }
+
+      html[data-theme="dark"] .mood-face-btn[data-mood="5"][aria-pressed="true"] {
+        background: rgba(225, 29, 72, 0.4);
+        border-color: #fb7185;
+        color: #ffe4e6;
+      }
+
+      html[data-theme="dark"] .completion-slider::-webkit-slider-thumb {
+        background: #ede9fe;
+        border-color: #a78bfa;
+      }
+
+      html[data-theme="dark"] .completion-slider::-moz-range-thumb {
+        background: #ede9fe;
+        border-color: #a78bfa;
+      }
+
+      html[data-theme="dark"] .meal-textarea,
+      html[data-theme="dark"] .notes-textarea {
+        background: rgba(9, 11, 34, 0.62);
+        border-color: rgba(167, 139, 250, 0.22);
+        color: var(--ink-primary);
+      }
+
+      html[data-theme="dark"] .notes-textarea {
+        background: rgba(9, 11, 34, 0.46);
+      }
+
+      html[data-theme="dark"] .meal-textarea:focus,
+      html[data-theme="dark"] .notes-textarea:focus {
+        background: rgba(11, 14, 42, 0.88);
+        border-color: #8b5cf6;
+      }
+
+      html[data-theme="dark"] .meal-textarea::placeholder,
+      html[data-theme="dark"] .notes-textarea::placeholder {
+        color: #8b83b8;
+      }
+
+      html[data-theme="dark"] .star-btn,
+      html[data-theme="dark"] .skip-btn,
+      html[data-theme="dark"] .liquids-btn {
+        background: rgba(17, 20, 56, 0.9);
+        border-color: rgba(167, 139, 250, 0.26);
+        box-shadow: 0 6px 14px -5px rgba(4, 3, 20, 0.55);
+      }
+
+      html[data-theme="dark"] .star-icon,
+      html[data-theme="dark"] .skip-icon,
+      html[data-theme="dark"] .liquids-icon .glass-outline {
+        stroke: #9d95cc;
+      }
+
+      html[data-theme="dark"] .liquids-icon .milk-fill {
+        fill: rgba(157, 149, 204, 0.2);
+        stroke: #9d95cc;
+      }
+
+      html[data-theme="dark"] .star-btn[aria-pressed="true"] {
+        background: rgba(120, 76, 14, 0.45);
+        border-color: #fbbf24;
+      }
+
+      html[data-theme="dark"] .star-btn[aria-pressed="true"] .star-icon {
+        fill: #fbbf24;
+        stroke: #fde68a;
+      }
+
+      html[data-theme="dark"] .skip-btn[aria-pressed="true"] {
+        background: rgba(136, 19, 55, 0.5);
+        border-color: #fb7185;
+      }
+
+      html[data-theme="dark"] .skip-btn[aria-pressed="true"] .skip-icon {
+        stroke: #fda4af;
+      }
+
+      html[data-theme="dark"] .liquids-btn[aria-pressed="true"] {
+        background: rgba(7, 89, 133, 0.54);
+        border-color: #38bdf8;
+      }
+
+      html[data-theme="dark"] .liquids-btn[aria-pressed="true"] .liquids-icon .glass-outline {
+        fill: rgba(224, 242, 254, 0.25);
+        stroke: #7dd3fc;
+      }
+
+      html[data-theme="dark"] .liquids-btn[aria-pressed="true"] .liquids-icon .milk-fill {
+        fill: #e0f2fe;
+        stroke: #7dd3fc;
+      }
+
+      html[data-theme="dark"] .btn-secondary {
+        background: rgba(24, 26, 68, 0.88);
+        border-color: rgba(167, 139, 250, 0.28);
+        color: var(--ink-primary);
+      }
+
+      html[data-theme="dark"] .btn-secondary:hover {
+        background: rgba(46, 36, 98, 0.96);
+      }
+
+      html[data-theme="dark"] .btn-secondary.confirming {
+        background: rgba(136, 19, 55, 0.55);
+        border-color: #fb7185;
+        color: #ffe4e6;
+      }
+
+      html[data-theme="dark"] .theme-toggle {
+        background: rgba(12, 14, 42, 0.88);
+        border-color: rgba(167, 139, 250, 0.28);
+      }
+
+      html[data-theme="dark"] .theme-option-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, #4c2d96 0%, #2b479e 100%);
+        color: #ffffff;
+        box-shadow: 0 4px 12px -2px rgba(76, 45, 150, 0.55);
+      }
+
+      html[data-theme="dark"] .toast-banner {
+        background: linear-gradient(135deg, #251954 0%, #162961 100%);
+        border: 1px solid rgba(167, 139, 250, 0.36);
+        box-shadow: 0 14px 30px -8px rgba(4, 3, 20, 0.72);
+      }
+
+      @media (max-width: 680px) {
+        .app-shell {
+          padding: 14px 12px 32px;
+        }
+        .planner-sheet {
+          padding: 16px;
+          border-radius: 22px;
+          gap: 16px;
+        }
+        .planner-header {
+          padding: 16px;
+          border-radius: 18px;
+        }
+        .day-nav {
+          width: 100%;
+          flex-shrink: 1;
+        }
+        .date-picker-input {
+          min-width: 0;
+          flex: 1 1 135px;
+        }
+        .meal-row {
+          gap: 10px;
+        }
+        .meal-row[data-kind="meal"] .meal-block {
+          min-height: 152px;
+          padding: 14px 14px;
+        }
+        .meal-row[data-kind="snack"] .meal-block {
+          min-height: 102px;
+          padding: 12px 14px;
+        }
+        .block-top {
+          min-width: 0;
+          max-width: 100%;
+        }
+        .mood-tracker,
+        .completion-tracker {
+          flex-shrink: 1;
+          flex-wrap: wrap;
+          min-width: 0;
+          max-width: 100%;
+        }
+        .block-actions {
+          max-width: 100%;
+          flex-wrap: wrap;
+        }
+        .block-fields {
+          flex-direction: column;
+          gap: 8px;
+          min-width: 0;
+        }
+        .sticky-note {
+          inset: 6px 8px;
+          padding: 10px 12px;
+        }
+        .planner-footer {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .footer-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .btn-download-pdf {
+          flex: 1;
+          justify-content: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="night-stars" aria-hidden="true">
+      <svg class="sparkle-star sparkle-star--d1" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d2" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d3" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--d4" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d5" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--d6" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d7" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d8" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d9" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--d10" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d11" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+      <svg class="sparkle-star sparkle-star--sm sparkle-star--d12" viewBox="0 0 24 24"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+    </div>
+    <main class="app-shell">
+      <section class="planner-sheet" aria-label="Mindful Meals Single-Day Planner">
+        <!-- Informative Header: Date, Live Time, Daily Affirmation -->
+        <header class="planner-header">
+          <svg class="header-sparkle header-sparkle--1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+          <svg class="header-sparkle header-sparkle--2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+          <svg class="header-sparkle header-sparkle--3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z"/></svg>
+          <div class="header-top">
+            <div class="brand-lockup">
+              <div class="brand-mark" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="peachGrad" x1="7" y1="9" x2="25" y2="27" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFD0B0" />
+                      <stop offset="55%" stop-color="#FF9B7A" />
+                      <stop offset="100%" stop-color="#F26D6B" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M16 7.8C16 5.8 17 4.2 18.6 3.5"
+                    stroke="#7C4A2D"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M16.2 7.2C18.2 3.8 22.8 3.6 25.2 6.1C23.5 8.8 19.3 9.2 16.2 7.2Z"
+                    fill="#6EE7B7"
+                    stroke="#1F7A54"
+                    stroke-width="1.3"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M16 9.5C13.6 7.7 9.6 8.1 7.6 11.2C5.2 14.9 6.6 20.8 10.7 24.4C12.7 26.2 14.8 27.2 16 27.4C17.2 27.2 19.3 26.2 21.3 24.4C25.4 20.8 26.8 14.9 24.4 11.2C22.4 8.1 18.4 7.7 16 9.5Z"
+                    fill="url(#peachGrad)"
+                    stroke="#D95E4F"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M16 9.6C15.1 12.6 15.2 16.4 16 20.5"
+                    stroke="#D95E4F"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M10.2 12.6C9.5 13.7 9.3 15 9.6 16.2"
+                    stroke="#FFF4EB"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h1 class="brand-title">Mindful Meals</h1>
+            </div>
+
+            <div class="datetime-meta" aria-live="polite">
+              <span id="header-date">Loading date</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <time id="header-time" class="live-time">--:--:--</time>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <div class="affirmation-block">
+              <span class="affirmation-kicker">Daily Positive Affirmation</span>
+              <p id="daily-affirmation" class="affirmation-text"></p>
+            </div>
+
+            <nav class="day-nav" aria-label="Single-day page navigation">
+              <button type="button" class="nav-btn" id="prev-day-btn" aria-label="Previous day">
+                Prev Day
+              </button>
+              <input
+                type="date"
+                id="date-picker"
+                class="date-picker-input"
+                aria-label="Select planner date"
+              />
+              <button type="button" class="nav-btn" id="today-btn">Today</button>
+              <button type="button" class="nav-btn" id="next-day-btn" aria-label="Next day">
+                Next Day
+              </button>
+            </nav>
+          </div>
+        </header>
+
+        <!-- 6 Horizontal Sections: Meals thicker than Snacks, Star icon next to each box -->
+        <div class="planner-sections" id="planner-sections"></div>
+
+        <!-- Bottom Download Area -->
+        <footer class="planner-footer">
+          <div class="progress-summary" id="progress-summary">
+            <span>0 of 6 completed</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>0 substitutions</span>
+          </div>
+
+          <div class="footer-actions">
+            <button type="button" class="btn-secondary" id="clear-day-btn">Clear Day</button>
+            <button type="button" class="btn-download-pdf" id="download-pdf-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5M5 19H19"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Download Day PDF</span>
+            </button>
+          </div>
+        </footer>
+
+        <!-- Bottom Light / Dark Theme Toggle -->
+        <div class="theme-footer-bar">
+          <span class="theme-toggle-label">Appearance</span>
+          <div class="theme-toggle" role="group" aria-label="Color theme">
+            <button
+              type="button"
+              class="theme-option-btn"
+              id="theme-light-btn"
+              aria-pressed="true"
+              aria-label="Switch to Light mode"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2.5V5M12 19V21.5M4.9 4.9L6.7 6.7M17.3 17.3L19.1 19.1M2.5 12H5M19 12H21.5M4.9 19.1L6.7 17.3M17.3 6.7L19.1 4.9" />
+              </svg>
+              <span>Light</span>
+            </button>
+            <button
+              type="button"
+              class="theme-option-btn"
+              id="theme-dark-btn"
+              aria-pressed="false"
+              aria-label="Switch to Midnight Dark mode"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.4 14.8A8.5 8.5 0 0 1 9.2 3.6a8.5 8.5 0 1 0 11.2 11.2Z" />
+              </svg>
+              <span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        const STORAGE_PREFIX = 'mindful_meals_v1_';
+
+        const MEAL_SLOTS = [
+          {
+            id: 'breakfast',
+            label: 'Breakfast',
+            kind: 'meal',
+            kindText: 'Meal',
+            placeholder: 'Plan your morning meal (e.g., warm oats with berries, chia, and tea)...',
+            pdfBg: [1.0, 0.937, 0.898],
+            pdfBorder: [0.961, 0.765, 0.651],
+            pdfInk: [0.545, 0.247, 0.11]
+          },
+          {
+            id: 'am-snack',
+            label: 'AM Snack',
+            kind: 'snack',
+            kindText: 'Snack',
+            placeholder: 'Morning snack (e.g., apple slices with almond butter)...',
+            pdfBg: [0.906, 0.976, 0.941],
+            pdfBorder: [0.608, 0.878, 0.745],
+            pdfInk: [0.102, 0.388, 0.263]
+          },
+          {
+            id: 'lunch',
+            label: 'Lunch',
+            kind: 'meal',
+            kindText: 'Meal',
+            placeholder: 'Plan your midday meal (e.g., roasted veggie grain bowl with avocado)...',
+            pdfBg: [0.91, 0.949, 1.0],
+            pdfBorder: [0.643, 0.784, 0.969],
+            pdfInk: [0.122, 0.298, 0.529]
+          },
+          {
+            id: 'pm-snack',
+            label: 'PM Snack',
+            kind: 'snack',
+            kindText: 'Snack',
+            placeholder: 'Afternoon snack (e.g., yogurt parfait or trail mix)...',
+            pdfBg: [1.0, 0.976, 0.859],
+            pdfBorder: [0.929, 0.816, 0.427],
+            pdfInk: [0.451, 0.337, 0.043]
+          },
+          {
+            id: 'dinner',
+            label: 'Dinner',
+            kind: 'meal',
+            kindText: 'Meal',
+            placeholder: 'Plan your evening meal (e.g., herb salmon, sweet potato, and greens)...',
+            pdfBg: [0.949, 0.922, 1.0],
+            pdfBorder: [0.788, 0.69, 0.969],
+            pdfInk: [0.318, 0.192, 0.529]
+          },
+          {
+            id: 'hs-snack',
+            label: 'HS Snack',
+            kind: 'snack',
+            kindText: 'Snack',
+            placeholder: 'Evening / bedtime snack (e.g., chamomile tea and banana toast)...',
+            pdfBg: [1.0, 0.918, 0.945],
+            pdfBorder: [0.957, 0.675, 0.761],
+            pdfInk: [0.518, 0.169, 0.286]
+          }
+        ];
+
+        const MOOD_FACES = [
+          {
+            level: 1,
+            label: 'Rough',
+            svg:
+              '<circle cx="12" cy="12" r="9"/>' +
+              '<circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<path d="M8.5 16.3C9.7 14.3 14.3 14.3 15.5 16.3"/>'
+          },
+          {
+            level: 2,
+            label: 'Low',
+            svg:
+              '<circle cx="12" cy="12" r="9"/>' +
+              '<circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<path d="M9 15.6C10.5 14.7 13.5 14.7 15 15.6"/>'
+          },
+          {
+            level: 3,
+            label: 'Okay',
+            svg:
+              '<circle cx="12" cy="12" r="9"/>' +
+              '<circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<path d="M8.8 15H15.2"/>'
+          },
+          {
+            level: 4,
+            label: 'Good',
+            svg:
+              '<circle cx="12" cy="12" r="9"/>' +
+              '<circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none"/>' +
+              '<path d="M8.7 14.3C9.9 16.2 14.1 16.2 15.3 14.3"/>'
+          },
+          {
+            level: 5,
+            label: 'Great',
+            svg:
+              '<circle cx="12" cy="12" r="9"/>' +
+              '<path d="M8.2 10.2C8.6 9.4 9.5 9.4 9.9 10.2"/>' +
+              '<path d="M14.1 10.2C14.5 9.4 15.4 9.4 15.8 10.2"/>' +
+              '<path d="M8.3 13.8C9.7 16.7 14.3 16.7 15.7 13.8"/>'
+          }
+        ];
+
+        const AFFIRMATIONS = [
+          'I nourish my body with kindness, curiosity, and steady care today.',
+          'Every meal is an unhurried moment to listen to what my body needs.',
+          'Food brings warmth, energy, and gentle joy to my day.',
+          'I honor my hunger and fullness cues with patience and respect.',
+          'Flexibility is nourishing; adjusting my plan is an act of self-care.',
+          'I deserve satisfying, colorful meals that help me feel grounded.',
+          'Slowing down for one mindful bite helps me reconnect with the present.',
+          'My body is worthy of regular, balanced nourishment every single day.',
+          'I celebrate small acts of care, from a sip of water to a cozy snack.',
+          'Gentle structure supports my peace without demanding perfection.',
+          'I am grateful for the flavors, textures, and energy on my plate today.',
+          'Listening to my needs with compassion makes every choice enough.',
+          'Nourishing myself consistently is a quiet promise I keep with love.',
+          'Today I choose food that brings comfort, vitality, and ease.',
+          'Rest, hydration, and satisfying meals all belong in my daily rhythm.',
+          'I trust my body to guide me toward what feels steady and supportive.',
+          'Each snack and meal is an opportunity to pause and breathe.',
+          'I welcome variety and color onto my plate with openness and joy.',
+          'Being mindful means noticing how I feel with warmth, never judgment.',
+          'I give myself permission to enjoy my food fully and peacefully.',
+          'Small, thoughtful choices throughout the day build lasting energy.',
+          'I am learning to care for myself with the same warmth I give to others.',
+          'Today holds plenty of room for balance, flavor, and calm moments.',
+          'My worth is never measured by what is on my plate.',
+          'I greet this day with gratitude for the nourishment that sustains me.',
+          'Choosing what satisfies me brings ease to both mind and body.',
+          'I can adapt my meals calmly whenever my schedule or appetite shifts.',
+          'Taking time to eat well is taking time to honor my own wellbeing.',
+          'I feel centered when I care for my body with steady, kind routines.',
+          'Today I savor the simple pleasure of a thoughtful, nourishing meal.'
+        ];
+
+        const sectionsContainer = document.getElementById('planner-sections');
+        const headerDateEl = document.getElementById('header-date');
+        const headerTimeEl = document.getElementById('header-time');
+        const affirmationEl = document.getElementById('daily-affirmation');
+        const datePickerEl = document.getElementById('date-picker');
+        const prevDayBtn = document.getElementById('prev-day-btn');
+        const todayBtn = document.getElementById('today-btn');
+        const nextDayBtn = document.getElementById('next-day-btn');
+        const progressSummaryEl = document.getElementById('progress-summary');
+        const clearDayBtn = document.getElementById('clear-day-btn');
+        const downloadPdfBtn = document.getElementById('download-pdf-btn');
+        const toastBannerEl = document.getElementById('toast-banner');
+        const themeLightBtn = document.getElementById('theme-light-btn');
+        const themeDarkBtn = document.getElementById('theme-dark-btn');
+
+        const ACTIVE_DATE_STORAGE_KEY = STORAGE_PREFIX + 'active_date';
+        const THEME_STORAGE_KEY = STORAGE_PREFIX + 'theme';
+
+        function applyTheme(theme, persist) {
+          const resolved = theme === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', resolved);
+          themeLightBtn.setAttribute('aria-pressed', resolved === 'light' ? 'true' : 'false');
+          themeDarkBtn.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
+          if (persist) {
+            try {
+              localStorage.setItem(THEME_STORAGE_KEY, resolved);
+            } catch (err) {
+              // Ignore storage errors gracefully
+            }
+          }
+        }
+
+        function loadSavedTheme() {
+          try {
+            const saved = localStorage.getItem(THEME_STORAGE_KEY);
+            if (saved === 'dark' || saved === 'light') return saved;
+          } catch (err) {
+            // Fall back to light mode
+          }
+          return 'light';
+        }
+
+        applyTheme(loadSavedTheme(), false);
+
+        function isValidDateKey(val) {
+          if (typeof val !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
+          const parts = val.split('-').map(Number);
+          const d = new Date(parts[0], parts[1] - 1, parts[2]);
+          return (
+            d.getFullYear() === parts[0] &&
+            d.getMonth() === parts[1] - 1 &&
+            d.getDate() === parts[2]
+          );
+        }
+
+        function loadActiveDateKey() {
+          try {
+            const saved = localStorage.getItem(ACTIVE_DATE_STORAGE_KEY);
+            if (isValidDateKey(saved)) return saved;
+          } catch (err) {
+            // Fall back to today's local date
+          }
+          return getLocalDateKey(new Date());
+        }
+
+        function saveActiveDateKey(dateKey) {
+          try {
+            if (isValidDateKey(dateKey)) {
+              localStorage.setItem(ACTIVE_DATE_STORAGE_KEY, dateKey);
+            }
+          } catch (err) {
+            // Ignore storage errors gracefully
+          }
+        }
+
+        let lastObservedTodayKey = getLocalDateKey(new Date());
+        let activeDateKey = loadActiveDateKey();
+        let toastTimer = null;
+        let clearConfirmTimer = null;
+        let isConfirmingClear = false;
+        let currentDayState = null;
+
+        function getLocalDateKey(date) {
+          const y = date.getFullYear();
+          const m = String(date.getMonth() + 1).padStart(2, '0');
+          const d = String(date.getDate()).padStart(2, '0');
+          return y + '-' + m + '-' + d;
+        }
+
+        function parseDateKey(dateKey) {
+          const parts = dateKey.split('-').map(Number);
+          return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        function shiftDateKey(dateKey, deltaDays) {
+          const d = parseDateKey(dateKey);
+          d.setDate(d.getDate() + deltaDays);
+          return getLocalDateKey(d);
+        }
+
+        function formatDisplayDate(dateKey) {
+          const d = parseDateKey(dateKey);
+          return d.toLocaleDateString(undefined, {
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+          });
+        }
+
+        function formatLiveTime(date) {
+          return date.toLocaleTimeString(undefined, {
+            hour: 'numeric',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+        }
+
+        function getAffirmationForDate(dateKey) {
+          const d = parseDateKey(dateKey);
+          const epochDay = Math.floor(
+            Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000
+          );
+          const index = ((epochDay % AFFIRMATIONS.length) + AFFIRMATIONS.length) % AFFIRMATIONS.length;
+          return AFFIRMATIONS[index];
+        }
+
+        function createEmptyDayState() {
+          const entries = {};
+          MEAL_SLOTS.forEach(function (slot) {
+            entries[slot.id] = {
+              mealText: '',
+              notesText: '',
+              mood: 0,
+              completionPct: 0,
+              completed: false,
+              status: 'none',
+              substituted: false,
+              noteRetracted: false,
+              subText: ''
+            };
+          });
+          return entries;
+        }
+
+        function loadDayState(dateKey) {
+          const fallback = createEmptyDayState();
+          try {
+            const raw = localStorage.getItem(STORAGE_PREFIX + dateKey);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            MEAL_SLOTS.forEach(function (slot) {
+              if (parsed[slot.id] && typeof parsed[slot.id] === 'object') {
+                const rawStatus = parsed[slot.id].status;
+                const resolvedStatus =
+                  rawStatus === 'completed' || rawStatus === 'skipped' || rawStatus === 'liquids'
+                    ? rawStatus
+                    : parsed[slot.id].completed
+                      ? 'completed'
+                      : 'none';
+                const rawMood = Number(parsed[slot.id].mood);
+                const resolvedMood =
+                  Number.isInteger(rawMood) && rawMood >= 1 && rawMood <= 5 ? rawMood : 0;
+                const rawPct = parsed[slot.id].completionPct;
+                const numPct =
+                  rawPct !== null && rawPct !== undefined && rawPct !== '' ? Number(rawPct) : NaN;
+                const resolvedPct = !isNaN(numPct)
+                  ? Math.max(0, Math.min(100, Math.round(numPct)))
+                  : resolvedStatus === 'completed'
+                    ? 100
+                    : 0;
+                fallback[slot.id] = {
+                  mealText: String(parsed[slot.id].mealText || ''),
+                  notesText: String(parsed[slot.id].notesText || ''),
+                  mood: resolvedMood,
+                  completionPct: resolvedPct,
+                  completed: resolvedStatus === 'completed',
+                  status: resolvedStatus,
+                  substituted: Boolean(parsed[slot.id].substituted),
+                  noteRetracted: Boolean(parsed[slot.id].noteRetracted),
+                  subText: String(parsed[slot.id].subText || '')
+                };
+              }
+            });
+          } catch (err) {
+            // Keep empty fallback if storage is unavailable or corrupted
+          }
+          return fallback;
+        }
+
+        function saveDayState() {
+          if (!currentDayState || !isValidDateKey(activeDateKey)) return;
+          try {
+            localStorage.setItem(STORAGE_PREFIX + activeDateKey, JSON.stringify(currentDayState));
+            localStorage.setItem(ACTIVE_DATE_STORAGE_KEY, activeDateKey);
+          } catch (err) {
+            // Ignore quota errors gracefully
+          }
+        }
+
+        function showToast(message) {
+          toastBannerEl.textContent = message;
+          toastBannerEl.classList.add('is-visible');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastBannerEl.classList.remove('is-visible');
+          }, 2200);
+        }
+
+        function updateProgressSummary() {
+          let completedCount = 0;
+          let skippedCount = 0;
+          let liquidsCount = 0;
+          let substitutedCount = 0;
+          MEAL_SLOTS.forEach(function (slot) {
+            const item = currentDayState[slot.id];
+            if (item.status === 'completed') completedCount += 1;
+            if (item.status === 'skipped') skippedCount += 1;
+            if (item.status === 'liquids') liquidsCount += 1;
+            if (item.substituted) substitutedCount += 1;
+          });
+          progressSummaryEl.innerHTML =
+            '<span>' +
+            completedCount +
+            ' of 6 completed</span>' +
+            '<span class="meta-sep" aria-hidden="true">·</span>' +
+            '<span>' +
+            skippedCount +
+            ' skipped</span>' +
+            '<span class="meta-sep" aria-hidden="true">·</span>' +
+            '<span>' +
+            liquidsCount +
+            ' liquids only</span>' +
+            '<span class="meta-sep" aria-hidden="true">·</span>' +
+            '<span>' +
+            substitutedCount +
+            (substitutedCount === 1 ? ' substitution' : ' substitutions') +
+            '</span>';
+        }
+
+        function updateHeader() {
+          const now = new Date();
+          headerDateEl.textContent = formatDisplayDate(activeDateKey);
+          headerTimeEl.textContent = formatLiveTime(now);
+          affirmationEl.textContent = getAffirmationForDate(activeDateKey);
+          datePickerEl.value = activeDateKey;
+        }
+
+        function buildPlannerRows() {
+          sectionsContainer.innerHTML = '';
+
+          MEAL_SLOTS.forEach(function (slot) {
+            const state = currentDayState[slot.id];
+
+            const row = document.createElement('div');
+            row.className =
+              'meal-row' +
+              (state.status === 'completed' ? ' is-completed' : '') +
+              (state.status === 'skipped' ? ' is-skipped' : '') +
+              (state.status === 'liquids' ? ' is-liquids' : '');
+            row.setAttribute('data-id', slot.id);
+            row.setAttribute('data-kind', slot.kind);
+
+            const block = document.createElement('article');
+            block.className =
+              'meal-block' +
+              (state.substituted ? ' is-substituted' : '') +
+              (state.substituted && state.noteRetracted ? ' is-retracted' : '');
+            block.setAttribute('aria-label', slot.label + ' planner block');
+
+            const blockTop = document.createElement('div');
+            blockTop.className = 'block-top';
+
+            const headingWrap = document.createElement('div');
+            headingWrap.className = 'section-heading';
+
+            const title = document.createElement('h2');
+            title.className = 'section-title';
+            title.textContent = slot.label;
+
+            const kindLabel = document.createElement('span');
+            kindLabel.className = 'section-kind-label';
+            kindLabel.textContent = slot.kindText;
+
+            headingWrap.appendChild(title);
+            headingWrap.appendChild(kindLabel);
+
+            const actionsWrap = document.createElement('div');
+            actionsWrap.className = 'block-actions';
+
+            const completedCaption = document.createElement('span');
+            completedCaption.className = 'completed-caption';
+            completedCaption.textContent = 'Completed';
+
+            const skippedCaption = document.createElement('span');
+            skippedCaption.className = 'skipped-caption';
+            skippedCaption.textContent = 'Skipped';
+
+            const liquidsCaption = document.createElement('span');
+            liquidsCaption.className = 'liquids-caption';
+            liquidsCaption.textContent = 'Liquids only';
+
+            const subBtn = document.createElement('button');
+            subBtn.type = 'button';
+            subBtn.className = 'sub-btn';
+            subBtn.textContent = 'Substituted';
+            subBtn.setAttribute('aria-pressed', state.substituted ? 'true' : 'false');
+            subBtn.setAttribute('aria-label', 'Toggle substitution sticky note for ' + slot.label);
+
+            const moodTracker = document.createElement('div');
+            moodTracker.className = 'mood-tracker';
+            moodTracker.setAttribute('role', 'group');
+            moodTracker.setAttribute('aria-label', slot.label + ' mood tracker');
+
+            const moodLabel = document.createElement('span');
+            moodLabel.className = 'mood-label';
+            moodLabel.textContent = 'Mood';
+
+            const moodFacesWrap = document.createElement('div');
+            moodFacesWrap.className = 'mood-faces';
+
+            const moodSelectedText = document.createElement('span');
+            moodSelectedText.className = 'mood-selected-text';
+
+            const moodButtons = [];
+            MOOD_FACES.forEach(function (face) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'mood-face-btn';
+              btn.setAttribute('data-mood', String(face.level));
+              btn.setAttribute('aria-pressed', state.mood === face.level ? 'true' : 'false');
+              btn.setAttribute('aria-label', slot.label + ' mood: ' + face.label);
+              btn.title = face.label;
+              btn.innerHTML =
+                '<svg viewBox="0 0 24 24" aria-hidden="true">' + face.svg + '</svg>';
+              moodButtons.push({ level: face.level, label: face.label, el: btn });
+              moodFacesWrap.appendChild(btn);
+            });
+
+            function syncMoodUI() {
+              const activeMood = currentDayState[slot.id].mood;
+              let activeLabel = '';
+              moodButtons.forEach(function (mb) {
+                const isSelected = mb.level === activeMood;
+                mb.el.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                if (isSelected) activeLabel = mb.label;
+              });
+              moodSelectedText.textContent = activeLabel;
+            }
+            syncMoodUI();
+
+            moodButtons.forEach(function (mb) {
+              mb.el.addEventListener('click', function () {
+                const nextMood = currentDayState[slot.id].mood === mb.level ? 0 : mb.level;
+                currentDayState[slot.id].mood = nextMood;
+                syncMoodUI();
+                saveDayState();
+                showToast(
+                  nextMood
+                    ? slot.label + ' mood set to ' + mb.label + '.'
+                    : slot.label + ' mood cleared.'
+                );
+              });
+            });
+
+            moodTracker.appendChild(moodLabel);
+            moodTracker.appendChild(moodFacesWrap);
+            moodTracker.appendChild(moodSelectedText);
+
+            const completionTracker = document.createElement('div');
+            completionTracker.className = 'completion-tracker';
+
+            const completionLabel = document.createElement('label');
+            completionLabel.className = 'completion-label';
+            completionLabel.textContent = 'Completion';
+
+            const completionSlider = document.createElement('input');
+            completionSlider.type = 'range';
+            completionSlider.className = 'completion-slider';
+            completionSlider.id = 'completion-slider-' + slot.id;
+            completionSlider.min = '0';
+            completionSlider.max = '100';
+            completionSlider.step = '5';
+            completionSlider.value = String(state.completionPct);
+            completionSlider.setAttribute('aria-label', slot.label + ' completion percentage');
+            completionLabel.setAttribute('for', completionSlider.id);
+
+            const completionValue = document.createElement('span');
+            completionValue.className = 'completion-value';
+
+            function syncCompletionSliderUI() {
+              const pct = currentDayState[slot.id].completionPct;
+              completionSlider.value = String(pct);
+              completionValue.textContent = pct + '%';
+              completionSlider.style.background =
+                'linear-gradient(to right, #a78bfa 0%, #f472b6 ' +
+                pct +
+                '%, var(--slider-track-rest) ' +
+                pct +
+                '%)';
+            }
+            syncCompletionSliderUI();
+
+            completionSlider.addEventListener('input', function () {
+              currentDayState[slot.id].completionPct = Number(completionSlider.value);
+              syncCompletionSliderUI();
+              saveDayState();
+            });
+
+            completionSlider.addEventListener('change', function () {
+              const pct = Number(completionSlider.value);
+              currentDayState[slot.id].completionPct = pct;
+              syncCompletionSliderUI();
+              saveDayState();
+              showToast(slot.label + ' completion set to ' + pct + '%.');
+            });
+
+            completionTracker.appendChild(completionLabel);
+            completionTracker.appendChild(completionSlider);
+            completionTracker.appendChild(completionValue);
+
+            actionsWrap.appendChild(completedCaption);
+            actionsWrap.appendChild(skippedCaption);
+            actionsWrap.appendChild(liquidsCaption);
+            actionsWrap.appendChild(subBtn);
+
+            blockTop.appendChild(headingWrap);
+            blockTop.appendChild(moodTracker);
+            blockTop.appendChild(completionTracker);
+            blockTop.appendChild(actionsWrap);
+
+            const blockFields = document.createElement('div');
+            blockFields.className = 'block-fields';
+
+            const planGroup = document.createElement('div');
+            planGroup.className = 'field-group field-group--plan';
+
+            const planLabel = document.createElement('label');
+            planLabel.className = 'field-label';
+            planLabel.textContent = slot.kind === 'meal' ? 'Meal Plan' : 'Snack Plan';
+
+            const mealInput = document.createElement('textarea');
+            mealInput.className = 'meal-textarea';
+            mealInput.id = 'meal-input-' + slot.id;
+            mealInput.placeholder = slot.placeholder;
+            mealInput.value = state.mealText;
+            mealInput.setAttribute('aria-label', slot.label + ' food plan');
+            planLabel.setAttribute('for', mealInput.id);
+
+            planGroup.appendChild(planLabel);
+            planGroup.appendChild(mealInput);
+
+            const notesGroup = document.createElement('div');
+            notesGroup.className = 'field-group field-group--notes';
+
+            const notesLabel = document.createElement('label');
+            notesLabel.className = 'field-label';
+            notesLabel.textContent = 'Notes';
+
+            const notesInput = document.createElement('textarea');
+            notesInput.className = 'notes-textarea';
+            notesInput.id = 'notes-input-' + slot.id;
+            notesInput.placeholder = 'Hydration, mood, hunger cues...';
+            notesInput.value = state.notesText;
+            notesInput.setAttribute('aria-label', slot.label + ' notes');
+            notesLabel.setAttribute('for', notesInput.id);
+
+            notesGroup.appendChild(notesLabel);
+            notesGroup.appendChild(notesInput);
+
+            blockFields.appendChild(planGroup);
+            blockFields.appendChild(notesGroup);
+
+            // Retractable Sticky note overlay when Substituted is clicked
+            const sticky = document.createElement('div');
+            sticky.className = 'sticky-note';
+            sticky.setAttribute('role', 'region');
+            sticky.setAttribute('aria-label', slot.label + ' substitution sticky note');
+
+            const stickyHeader = document.createElement('div');
+            stickyHeader.className = 'sticky-header';
+
+            const stickyTitleGroup = document.createElement('div');
+            stickyTitleGroup.className = 'sticky-title-group';
+
+            const stickyLabel = document.createElement('span');
+            stickyLabel.className = 'sticky-label';
+            stickyLabel.textContent = slot.label + ' · Replaced with:';
+
+            const stickyPreview = document.createElement('span');
+            stickyPreview.className = 'sticky-preview';
+            stickyPreview.textContent = state.subText.trim() || '(No replacement entered yet)';
+
+            stickyTitleGroup.appendChild(stickyLabel);
+            stickyTitleGroup.appendChild(stickyPreview);
+
+            const stickyActions = document.createElement('div');
+            stickyActions.className = 'sticky-actions';
+
+            const stickyRetractBtn = document.createElement('button');
+            stickyRetractBtn.type = 'button';
+            stickyRetractBtn.className = 'sticky-retract-btn';
+            stickyRetractBtn.setAttribute(
+              'aria-expanded',
+              state.noteRetracted ? 'false' : 'true'
+            );
+            stickyRetractBtn.setAttribute(
+              'aria-label',
+              state.noteRetracted
+                ? 'Expand substitution sticky note for ' + slot.label
+                : 'Retract substitution sticky note for ' + slot.label
+            );
+            stickyRetractBtn.innerHTML =
+              '<svg class="retract-chevron" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<path d="M6 15L12 9L18 15"/>' +
+              '</svg>' +
+              '<span>' +
+              (state.noteRetracted ? 'Expand' : 'Retract') +
+              '</span>';
+
+            const stickyCloseBtn = document.createElement('button');
+            stickyCloseBtn.type = 'button';
+            stickyCloseBtn.className = 'sticky-close-btn';
+            stickyCloseBtn.textContent = 'Remove Note';
+            stickyCloseBtn.setAttribute('aria-label', 'Remove substitution sticky note for ' + slot.label);
+
+            stickyActions.appendChild(stickyRetractBtn);
+            stickyActions.appendChild(stickyCloseBtn);
+
+            stickyHeader.appendChild(stickyTitleGroup);
+            stickyHeader.appendChild(stickyActions);
+
+            const stickyInput = document.createElement('textarea');
+            stickyInput.className = 'sticky-input';
+            stickyInput.placeholder = 'Enter the food you replaced ' + slot.label + ' with...';
+            stickyInput.value = state.subText;
+            stickyInput.setAttribute('aria-label', 'Replacement food for ' + slot.label);
+
+            sticky.appendChild(stickyHeader);
+            sticky.appendChild(stickyInput);
+
+            block.appendChild(blockTop);
+            block.appendChild(blockFields);
+            block.appendChild(sticky);
+
+            // Side column next to each box: Star icon on top, 🚫 skipped icon middle, 🥛 liquids-only icon bottom
+            const sideIcons = document.createElement('div');
+            sideIcons.className = 'row-side-icons';
+
+            const starBtn = document.createElement('button');
+            starBtn.type = 'button';
+            starBtn.className = 'star-btn';
+            starBtn.setAttribute('aria-pressed', state.status === 'completed' ? 'true' : 'false');
+            starBtn.setAttribute(
+              'aria-label',
+              state.status === 'completed'
+                ? 'Unmark ' + slot.label + ' completed'
+                : 'Mark ' + slot.label + ' completed'
+            );
+            starBtn.title =
+              state.status === 'completed' ? 'Completed! Click to unmark' : 'Mark meal completed';
+            starBtn.innerHTML =
+              '<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<path d="M12 2.6L14.88 8.44L21.32 9.38L16.66 13.92L17.76 20.34L12 17.31L6.24 20.34L7.34 13.92L2.68 9.38L9.12 8.44L12 2.6Z"/>' +
+              '</svg>';
+
+            const skipBtn = document.createElement('button');
+            skipBtn.type = 'button';
+            skipBtn.className = 'skip-btn';
+            skipBtn.setAttribute('aria-pressed', state.status === 'skipped' ? 'true' : 'false');
+            skipBtn.setAttribute(
+              'aria-label',
+              state.status === 'skipped'
+                ? 'Unmark ' + slot.label + ' skipped'
+                : 'Mark ' + slot.label + ' not completed'
+            );
+            skipBtn.title =
+              state.status === 'skipped' ? 'Skipped! Click to unmark' : 'Mark meal skipped / not eaten';
+            skipBtn.innerHTML =
+              '<svg class="skip-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<circle cx="12" cy="12" r="8.5"/>' +
+              '<path d="M6.2 6.2L17.8 17.8"/>' +
+              '</svg>';
+
+            const liquidsBtn = document.createElement('button');
+            liquidsBtn.type = 'button';
+            liquidsBtn.className = 'liquids-btn';
+            liquidsBtn.setAttribute('aria-pressed', state.status === 'liquids' ? 'true' : 'false');
+            liquidsBtn.setAttribute(
+              'aria-label',
+              state.status === 'liquids'
+                ? 'Unmark ' + slot.label + ' liquids only'
+                : 'Mark ' + slot.label + ' liquids only'
+            );
+            liquidsBtn.title =
+              state.status === 'liquids' ? 'Liquids only! Click to unmark' : 'Mark liquids only';
+            liquidsBtn.innerHTML =
+              '<svg class="liquids-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<path class="milk-fill" d="M7.3 10.5H16.7L15.6 19.3C15.5 20.1 14.8 20.6 14 20.6H10C9.2 20.6 8.5 20.1 8.4 19.3L7.3 10.5Z"/>' +
+              '<path class="glass-outline" d="M6.2 4.4H17.8L15.7 19.5C15.6 20.3 14.9 20.9 14.1 20.9H9.9C9.1 20.9 8.4 20.3 8.3 19.5L6.2 4.4Z"/>' +
+              '</svg>';
+
+            sideIcons.appendChild(starBtn);
+            sideIcons.appendChild(skipBtn);
+            sideIcons.appendChild(liquidsBtn);
+
+            function syncStatusUI() {
+              const status = currentDayState[slot.id].status;
+              const isCompleted = status === 'completed';
+              const isSkipped = status === 'skipped';
+              const isLiquids = status === 'liquids';
+
+              row.classList.toggle('is-completed', isCompleted);
+              row.classList.toggle('is-skipped', isSkipped);
+              row.classList.toggle('is-liquids', isLiquids);
+
+              starBtn.setAttribute('aria-pressed', isCompleted ? 'true' : 'false');
+              starBtn.setAttribute(
+                'aria-label',
+                isCompleted ? 'Unmark ' + slot.label + ' completed' : 'Mark ' + slot.label + ' completed'
+              );
+              starBtn.title = isCompleted ? 'Completed! Click to unmark' : 'Mark meal completed';
+
+              skipBtn.setAttribute('aria-pressed', isSkipped ? 'true' : 'false');
+              skipBtn.setAttribute(
+                'aria-label',
+                isSkipped ? 'Unmark ' + slot.label + ' skipped' : 'Mark ' + slot.label + ' not completed'
+              );
+              skipBtn.title = isSkipped ? 'Skipped! Click to unmark' : 'Mark meal skipped / not eaten';
+
+              liquidsBtn.setAttribute('aria-pressed', isLiquids ? 'true' : 'false');
+              liquidsBtn.setAttribute(
+                'aria-label',
+                isLiquids
+                  ? 'Unmark ' + slot.label + ' liquids only'
+                  : 'Mark ' + slot.label + ' liquids only'
+              );
+              liquidsBtn.title = isLiquids ? 'Liquids only! Click to unmark' : 'Mark liquids only';
+            }
+
+            function syncRetractUI() {
+              const item = currentDayState[slot.id];
+              const isRetracted = Boolean(item.substituted && item.noteRetracted);
+              block.classList.toggle('is-retracted', isRetracted);
+              stickyPreview.textContent = item.subText.trim() || '(No replacement entered yet)';
+              stickyRetractBtn.setAttribute('aria-expanded', isRetracted ? 'false' : 'true');
+              stickyRetractBtn.setAttribute(
+                'aria-label',
+                isRetracted
+                  ? 'Expand substitution sticky note for ' + slot.label
+                  : 'Retract substitution sticky note for ' + slot.label
+              );
+              const labelSpan = stickyRetractBtn.querySelector('span');
+              if (labelSpan) {
+                labelSpan.textContent = isRetracted ? 'Expand' : 'Retract';
+              }
+            }
+
+            // Event Listeners (save on both input and change for immediate + autofill/IME persistence)
+            function syncMealInput() {
+              currentDayState[slot.id].mealText = mealInput.value;
+              saveDayState();
+            }
+            mealInput.addEventListener('input', syncMealInput);
+            mealInput.addEventListener('change', syncMealInput);
+
+            function syncNotesInput() {
+              currentDayState[slot.id].notesText = notesInput.value;
+              saveDayState();
+            }
+            notesInput.addEventListener('input', syncNotesInput);
+            notesInput.addEventListener('change', syncNotesInput);
+
+            function syncStickyInput() {
+              currentDayState[slot.id].subText = stickyInput.value;
+              stickyPreview.textContent = stickyInput.value.trim() || '(No replacement entered yet)';
+              saveDayState();
+            }
+            stickyInput.addEventListener('input', syncStickyInput);
+            stickyInput.addEventListener('change', syncStickyInput);
+
+            function setSubstituted(nextVal, shouldFocus) {
+              currentDayState[slot.id].substituted = nextVal;
+              currentDayState[slot.id].noteRetracted = false;
+              block.classList.toggle('is-substituted', nextVal);
+              subBtn.setAttribute('aria-pressed', nextVal ? 'true' : 'false');
+              syncRetractUI();
+              saveDayState();
+              updateProgressSummary();
+              if (nextVal) {
+                if (shouldFocus) {
+                  setTimeout(function () {
+                    stickyInput.focus();
+                  }, 30);
+                }
+                showToast('Sticky note added for ' + slot.label + ' substitution.');
+              } else {
+                showToast('Substitution sticky note removed for ' + slot.label + '.');
+              }
+            }
+
+            subBtn.addEventListener('click', function () {
+              const item = currentDayState[slot.id];
+              if (item.substituted && item.noteRetracted) {
+                item.noteRetracted = false;
+                syncRetractUI();
+                saveDayState();
+                setTimeout(function () {
+                  stickyInput.focus();
+                }, 30);
+                showToast(slot.label + ' sticky note expanded.');
+                return;
+              }
+              const nextVal = !item.substituted;
+              setSubstituted(nextVal, nextVal);
+            });
+
+            stickyRetractBtn.addEventListener('click', function (event) {
+              event.stopPropagation();
+              const item = currentDayState[slot.id];
+              item.noteRetracted = !item.noteRetracted;
+              syncRetractUI();
+              saveDayState();
+              if (!item.noteRetracted) {
+                setTimeout(function () {
+                  stickyInput.focus();
+                }, 30);
+              }
+              showToast(
+                item.noteRetracted
+                  ? slot.label + ' sticky note retracted so you can view underneath.'
+                  : slot.label + ' sticky note expanded.'
+              );
+            });
+
+            sticky.addEventListener('click', function () {
+              const item = currentDayState[slot.id];
+              if (item.substituted && item.noteRetracted) {
+                item.noteRetracted = false;
+                syncRetractUI();
+                saveDayState();
+                setTimeout(function () {
+                  stickyInput.focus();
+                }, 30);
+                showToast(slot.label + ' sticky note expanded.');
+              }
+            });
+
+            stickyCloseBtn.addEventListener('click', function (event) {
+              event.stopPropagation();
+              setSubstituted(false, false);
+            });
+
+            starBtn.addEventListener('click', function () {
+              const nextStatus =
+                currentDayState[slot.id].status === 'completed' ? 'none' : 'completed';
+              currentDayState[slot.id].status = nextStatus;
+              currentDayState[slot.id].completed = nextStatus === 'completed';
+              if (nextStatus === 'completed' && currentDayState[slot.id].completionPct === 0) {
+                currentDayState[slot.id].completionPct = 100;
+              } else if (nextStatus === 'none' && currentDayState[slot.id].completionPct === 100) {
+                currentDayState[slot.id].completionPct = 0;
+              }
+              syncStatusUI();
+              syncCompletionSliderUI();
+              saveDayState();
+              updateProgressSummary();
+              showToast(
+                nextStatus === 'completed'
+                  ? slot.label + ' marked completed!'
+                  : slot.label + ' unmarked.'
+              );
+            });
+
+            skipBtn.addEventListener('click', function () {
+              const nextStatus =
+                currentDayState[slot.id].status === 'skipped' ? 'none' : 'skipped';
+              currentDayState[slot.id].status = nextStatus;
+              currentDayState[slot.id].completed = false;
+              if (nextStatus === 'skipped') {
+                currentDayState[slot.id].completionPct = 0;
+              }
+              syncStatusUI();
+              syncCompletionSliderUI();
+              saveDayState();
+              updateProgressSummary();
+              showToast(
+                nextStatus === 'skipped'
+                  ? slot.label + ' marked skipped.'
+                  : slot.label + ' unmarked.'
+              );
+            });
+
+            liquidsBtn.addEventListener('click', function () {
+              const nextStatus =
+                currentDayState[slot.id].status === 'liquids' ? 'none' : 'liquids';
+              currentDayState[slot.id].status = nextStatus;
+              currentDayState[slot.id].completed = false;
+              syncStatusUI();
+              saveDayState();
+              updateProgressSummary();
+              showToast(
+                nextStatus === 'liquids'
+                  ? slot.label + ' marked liquids only.'
+                  : slot.label + ' unmarked.'
+              );
+            });
+
+            row.appendChild(block);
+            row.appendChild(sideIcons);
+            sectionsContainer.appendChild(row);
+          });
+        }
+
+        function switchToDate(newDateKey, feedbackMessage) {
+          activeDateKey = isValidDateKey(newDateKey) ? newDateKey : getLocalDateKey(new Date());
+          saveActiveDateKey(activeDateKey);
+          resetClearButton();
+          currentDayState = loadDayState(activeDateKey);
+          updateHeader();
+          buildPlannerRows();
+          updateProgressSummary();
+          if (feedbackMessage) showToast(feedbackMessage);
+        }
+
+        function resetClearButton() {
+          isConfirmingClear = false;
+          clearDayBtn.textContent = 'Clear Day';
+          clearDayBtn.classList.remove('confirming');
+          if (clearConfirmTimer) {
+            clearTimeout(clearConfirmTimer);
+            clearConfirmTimer = null;
+          }
+        }
+
+        prevDayBtn.addEventListener('click', function () {
+          const prev = shiftDateKey(activeDateKey, -1);
+          switchToDate(prev, 'Viewing ' + formatDisplayDate(prev));
+        });
+
+        nextDayBtn.addEventListener('click', function () {
+          const next = shiftDateKey(activeDateKey, 1);
+          switchToDate(next, 'Viewing ' + formatDisplayDate(next));
+        });
+
+        todayBtn.addEventListener('click', function () {
+          const today = getLocalDateKey(new Date());
+          switchToDate(today, 'Returned to Today');
+        });
+
+        datePickerEl.addEventListener('change', function () {
+          if (datePickerEl.value) {
+            switchToDate(datePickerEl.value, 'Viewing ' + formatDisplayDate(datePickerEl.value));
+          }
+        });
+
+        clearDayBtn.addEventListener('click', function () {
+          if (!isConfirmingClear) {
+            isConfirmingClear = true;
+            clearDayBtn.textContent = 'Confirm Clear';
+            clearDayBtn.classList.add('confirming');
+            showToast('Click "Confirm Clear" again to reset this day.');
+            clearConfirmTimer = setTimeout(resetClearButton, 3500);
+            return;
+          }
+          currentDayState = createEmptyDayState();
+          saveDayState();
+          buildPlannerRows();
+          updateProgressSummary();
+          resetClearButton();
+          showToast('Cleared planner entries for ' + formatDisplayDate(activeDateKey) + '.');
+        });
+
+        // Persist immediately before tab close, refresh, or navigation
+        window.addEventListener('pagehide', saveDayState);
+        window.addEventListener('beforeunload', saveDayState);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') {
+            saveDayState();
+          }
+        });
+
+        themeLightBtn.addEventListener('click', function () {
+          applyTheme('light', true);
+          showToast('Switched to Light mode.');
+        });
+
+        themeDarkBtn.addEventListener('click', function () {
+          applyTheme('dark', true);
+          showToast('Switched to Midnight Dark mode.');
+        });
+
+        // Keep multiple open tabs synchronized via storage events
+        window.addEventListener('storage', function (event) {
+          if (event.key === STORAGE_PREFIX + activeDateKey) {
+            currentDayState = loadDayState(activeDateKey);
+            buildPlannerRows();
+            updateProgressSummary();
+          } else if (event.key === ACTIVE_DATE_STORAGE_KEY && isValidDateKey(event.newValue)) {
+            if (event.newValue !== activeDateKey) {
+              activeDateKey = event.newValue;
+              currentDayState = loadDayState(activeDateKey);
+              updateHeader();
+              buildPlannerRows();
+              updateProgressSummary();
+            }
+          } else if (event.key === THEME_STORAGE_KEY) {
+            applyTheme(event.newValue === 'dark' ? 'dark' : 'light', false);
+          }
+        });
+
+        // Live clock + automatic midnight day affirmation refresh
+        setInterval(function () {
+          const now = new Date();
+          headerTimeEl.textContent = formatLiveTime(now);
+          const currentTodayKey = getLocalDateKey(now);
+          if (currentTodayKey !== lastObservedTodayKey) {
+            const wasViewingYesterday = activeDateKey === lastObservedTodayKey;
+            lastObservedTodayKey = currentTodayKey;
+            if (wasViewingYesterday) {
+              switchToDate(currentTodayKey, 'New day! Daily affirmation updated.');
+            } else {
+              updateHeader();
+            }
+          }
+        }, 1000);
+
+        /* =====================================================================
+         * Pure Vanilla JS PDF 1.4 Single-Day Exporter (Zero External Libraries)
+         * ===================================================================== */
+        function sanitizePdfText(str) {
+          return String(str || '')
+            .replace(/[\u2018\u2019]/g, "'")
+            .replace(/[\u201C\u201D]/g, '"')
+            .replace(/[\u2013\u2014]/g, '-')
+            .replace(/\u2026/g, '...')
+            .replace(/\u00B7/g, ' - ')
+            .replace(/[^\x20-\x7E\n]/g, ' ');
+        }
+
+        function escapePdfLiteral(str) {
+          return sanitizePdfText(str)
+            .replace(/\\/g, '\\\\')
+            .replace(/\(/g, '\\(')
+            .replace(/\)/g, '\\)');
+        }
+
+        function wrapPdfLines(text, maxChars, maxLines) {
+          const clean = sanitizePdfText(text).trim();
+          if (!clean) return [];
+          const paragraphs = clean.split(/\r?\n/);
+          const lines = [];
+
+          for (let p = 0; p < paragraphs.length; p++) {
+            const words = paragraphs[p].trim().split(/\s+/);
+            if (words.length === 1 && words[0] === '') {
+              lines.push('');
+              continue;
+            }
+            let current = '';
+            for (let w = 0; w < words.length; w++) {
+              const word = words[w];
+              if (word.length > maxChars) {
+                if (current) {
+                  lines.push(current);
+                  current = '';
+                }
+                for (let c = 0; c < word.length; c += maxChars) {
+                  lines.push(word.slice(c, c + maxChars));
+                }
+                continue;
+              }
+              const candidate = current ? current + ' ' + word : word;
+              if (candidate.length <= maxChars) {
+                current = candidate;
+              } else {
+                lines.push(current);
+                current = word;
+              }
+            }
+            if (current) lines.push(current);
+          }
+
+          if (lines.length > maxLines) {
+            const sliced = lines.slice(0, maxLines);
+            const last = sliced[maxLines - 1];
+            sliced[maxLines - 1] =
+              last.length > maxChars - 3 ? last.slice(0, maxChars - 3) + '...' : last + '...';
+            return sliced;
+          }
+          return lines;
+        }
+
+        function roundRectPath(x, y, w, h, r) {
+          const k = 0.5522847498;
+          const rk = r * k;
+          const parts = [];
+          parts.push((x + r).toFixed(2) + ' ' + y.toFixed(2) + ' m');
+          parts.push((x + w - r).toFixed(2) + ' ' + y.toFixed(2) + ' l');
+          parts.push(
+            (x + w - r + rk).toFixed(2) + ' ' + y.toFixed(2) + ' ' +
+            (x + w).toFixed(2) + ' ' + (y + r - rk).toFixed(2) + ' ' +
+            (x + w).toFixed(2) + ' ' + (y + r).toFixed(2) + ' c'
+          );
+          parts.push((x + w).toFixed(2) + ' ' + (y + h - r).toFixed(2) + ' l');
+          parts.push(
+            (x + w).toFixed(2) + ' ' + (y + h - r + rk).toFixed(2) + ' ' +
+            (x + w - r + rk).toFixed(2) + ' ' + (y + h).toFixed(2) + ' ' +
+            (x + w - r).toFixed(2) + ' ' + (y + h).toFixed(2) + ' c'
+          );
+          parts.push((x + r).toFixed(2) + ' ' + (y + h).toFixed(2) + ' l');
+          parts.push(
+            (x + r - rk).toFixed(2) + ' ' + (y + h).toFixed(2) + ' ' +
+            x.toFixed(2) + ' ' + (y + h - r + rk).toFixed(2) + ' ' +
+            x.toFixed(2) + ' ' + (y + h - r).toFixed(2) + ' c'
+          );
+          parts.push(x.toFixed(2) + ' ' + (y + r).toFixed(2) + ' l');
+          parts.push(
+            x.toFixed(2) + ' ' + (y + r - rk).toFixed(2) + ' ' +
+            (x + r - rk).toFixed(2) + ' ' + y.toFixed(2) + ' ' +
+            (x + r).toFixed(2) + ' ' + y.toFixed(2) + ' c'
+          );
+          parts.push('h');
+          return parts.join('\n');
+        }
+
+        function starPath(cx, cy, outerR, innerR) {
+          const pts = [];
+          for (let i = 0; i < 10; i++) {
+            const angle = Math.PI / 2 + (i * Math.PI) / 5;
+            const radius = i % 2 === 0 ? outerR : innerR;
+            const px = cx + Math.cos(angle) * radius;
+            const py = cy + Math.sin(angle) * radius;
+            pts.push(px.toFixed(2) + ' ' + py.toFixed(2) + (i === 0 ? ' m' : ' l'));
+          }
+          pts.push('h');
+          return pts.join('\n');
+        }
+
+        function drawPdfText(stream, fontRef, size, rgb, x, y, text) {
+          stream.push(
+            'BT',
+            '/' + fontRef + ' ' + size + ' Tf',
+            rgb[0].toFixed(3) + ' ' + rgb[1].toFixed(3) + ' ' + rgb[2].toFixed(3) + ' rg',
+            x.toFixed(2) + ' ' + y.toFixed(2) + ' Td',
+            '(' + escapePdfLiteral(text) + ') Tj',
+            'ET'
+          );
+        }
+
+        function buildDailyPdfBytes() {
+          const pageW = 612;
+          const pageH = 792;
+          const marginX = 36;
+          const stream = [];
+
+          // Soft cream page background
+          stream.push('0.980 0.969 0.949 rg');
+          stream.push('0 0 ' + pageW + ' ' + pageH + ' re f');
+
+          // White rounded sheet frame
+          stream.push('1 1 1 rg 0.90 0.88 0.92 RG 1 w');
+          stream.push(roundRectPath(22, 22, pageW - 44, pageH - 44, 18));
+          stream.push('B');
+
+          // Informative Header Banner
+          const headerY = 666;
+          const headerH = 90;
+          stream.push('0.965 0.945 1.000 rg 0.847 0.788 0.969 RG 1 w');
+          stream.push(roundRectPath(marginX, headerY, pageW - marginX * 2, headerH, 14));
+          stream.push('B');
+
+          drawPdfText(stream, 'F2', 20, [0.169, 0.141, 0.212], marginX + 16, headerY + 60, 'Mindful Meals');
+
+          const now = new Date();
+          const dateTimeLabel =
+            formatDisplayDate(activeDateKey) + '  -  ' + formatLiveTime(now);
+          drawPdfText(stream, 'F1', 10, [0.361, 0.325, 0.420], marginX + 16, headerY + 42, dateTimeLabel);
+
+          const affLines = wrapPdfLines('Affirmation: "' + getAffirmationForDate(activeDateKey) + '"', 82, 2);
+          for (let a = 0; a < affLines.length; a++) {
+            drawPdfText(
+              stream,
+              'F2',
+              10.5,
+              [0.420, 0.306, 0.608],
+              marginX + 16,
+              headerY + 23 - a * 13,
+              affLines[a]
+            );
+          }
+
+          // 6 Horizontal Sections (Breakfast, AM Snack, Lunch, PM Snack, Dinner, HS Snack)
+          let cursorY = 652;
+          const gap = 10;
+          const boxW = pageW - marginX * 2 - 48; // leave space on right for the star icon
+          let completedTotal = 0;
+          let skippedTotal = 0;
+          let liquidsTotal = 0;
+          let substitutedTotal = 0;
+
+          MEAL_SLOTS.forEach(function (slot) {
+            const state = currentDayState[slot.id];
+            if (state.status === 'completed') completedTotal += 1;
+            if (state.status === 'skipped') skippedTotal += 1;
+            if (state.status === 'liquids') liquidsTotal += 1;
+            if (state.substituted) substitutedTotal += 1;
+
+            // Meals thicker than snacks
+            const blockH = slot.kind === 'meal' ? 98 : 62;
+            const blockY = cursorY - blockH;
+
+            // Draw pastel block
+            stream.push(
+              slot.pdfBg[0].toFixed(3) + ' ' + slot.pdfBg[1].toFixed(3) + ' ' + slot.pdfBg[2].toFixed(3) + ' rg',
+              slot.pdfBorder[0].toFixed(3) + ' ' + slot.pdfBorder[1].toFixed(3) + ' ' + slot.pdfBorder[2].toFixed(3) + ' RG 1.2 w'
+            );
+            stream.push(roundRectPath(marginX, blockY, boxW, blockH, 12));
+            stream.push('B');
+
+            // Title & kind label
+            drawPdfText(
+              stream,
+              'F2',
+              slot.kind === 'meal' ? 12.5 : 11,
+              slot.pdfInk,
+              marginX + 14,
+              blockY + blockH - 19,
+              slot.label
+            );
+            drawPdfText(
+              stream,
+              'F1',
+              9,
+              [0.463, 0.427, 0.522],
+              marginX + 90,
+              blockY + blockH - 18.5,
+              slot.kindText
+            );
+
+            if (state.mood >= 1 && state.mood <= 5) {
+              const matchedMood = MOOD_FACES[state.mood - 1];
+              if (matchedMood) {
+                drawPdfText(
+                  stream,
+                  'F1',
+                  9,
+                  [0.361, 0.325, 0.420],
+                  marginX + 136,
+                  blockY + blockH - 18.5,
+                  'Mood: ' + matchedMood.label
+                );
+              }
+            }
+
+            if (state.completionPct > 0 || state.status !== 'none') {
+              drawPdfText(
+                stream,
+                'F1',
+                9,
+                [0.361, 0.325, 0.420],
+                marginX + 225,
+                blockY + blockH - 18.5,
+                'Completion: ' + state.completionPct + '%'
+              );
+            }
+
+            if (state.status === 'completed') {
+              drawPdfText(
+                stream,
+                'F2',
+                9,
+                [0.604, 0.357, 0.016],
+                marginX + boxW - 64,
+                blockY + blockH - 18.5,
+                'Completed'
+              );
+            } else if (state.status === 'skipped') {
+              drawPdfText(
+                stream,
+                'F2',
+                9,
+                [0.745, 0.071, 0.235],
+                marginX + boxW - 52,
+                blockY + blockH - 18.5,
+                'Skipped'
+              );
+            } else if (state.status === 'liquids') {
+              drawPdfText(
+                stream,
+                'F2',
+                9,
+                [0.012, 0.412, 0.631],
+                marginX + boxW - 68,
+                blockY + blockH - 18.5,
+                'Liquids Only'
+              );
+            }
+
+            // Meal text (left column) & Notes text (right column)
+            const mealContent = state.mealText.trim() || '(No food entered)';
+            const maxLines = slot.kind === 'meal' ? 4 : 2;
+            const lines = wrapPdfLines(mealContent, 44, maxLines);
+            for (let i = 0; i < lines.length; i++) {
+              drawPdfText(
+                stream,
+                'F1',
+                10,
+                state.mealText.trim() ? [0.169, 0.141, 0.212] : [0.55, 0.52, 0.6],
+                marginX + 14,
+                blockY + blockH - 36 - i * 13,
+                lines[i]
+              );
+            }
+
+            // Vertical divider between Food Plan and Notes
+            const dividerX = marginX + 298;
+            stream.push(
+              slot.pdfBorder[0].toFixed(3) + ' ' + slot.pdfBorder[1].toFixed(3) + ' ' + slot.pdfBorder[2].toFixed(3) + ' RG 0.8 w',
+              dividerX.toFixed(2) + ' ' + (blockY + 10).toFixed(2) + ' m ' +
+              dividerX.toFixed(2) + ' ' + (blockY + blockH - 28).toFixed(2) + ' l S'
+            );
+
+            drawPdfText(
+              stream,
+              'F2',
+              8.5,
+              [0.463, 0.427, 0.522],
+              dividerX + 10,
+              blockY + blockH - 35,
+              'Notes:'
+            );
+            const notesContent = state.notesText.trim() || '(No notes)';
+            const notesMaxLines = slot.kind === 'meal' ? 3 : 1;
+            const notesLines = wrapPdfLines(notesContent, 29, notesMaxLines);
+            for (let n = 0; n < notesLines.length; n++) {
+              drawPdfText(
+                stream,
+                'F1',
+                9.2,
+                state.notesText.trim() ? [0.169, 0.141, 0.212] : [0.55, 0.52, 0.6],
+                dividerX + 10,
+                blockY + blockH - 48 - n * 12,
+                notesLines[n]
+              );
+            }
+
+            // Sticky note overlay when Substituted is active
+            if (state.substituted) {
+              const noteX = marginX + 12;
+              const noteY = blockY + 6;
+              const noteW = boxW - 24;
+              const noteH = blockH - 12;
+
+              stream.push('0.996 0.941 0.541 rg 0.918 0.702 0.031 RG 1.4 w');
+              stream.push(roundRectPath(noteX, noteY, noteW, noteH, 10));
+              stream.push('B');
+
+              drawPdfText(
+                stream,
+                'F2',
+                9.5,
+                [0.259, 0.125, 0.024],
+                noteX + 12,
+                noteY + noteH - 16,
+                'SUBSTITUTED - Replaced with:'
+              );
+
+              const subContent = state.subText.trim() || '(No replacement entered)';
+              const subLines = wrapPdfLines(subContent, 68, slot.kind === 'meal' ? 3 : 2);
+              for (let s = 0; s < subLines.length; s++) {
+                drawPdfText(
+                  stream,
+                  'F1',
+                  10,
+                  [0.259, 0.125, 0.024],
+                  noteX + 12,
+                  noteY + noteH - 31 - s * 12.5,
+                  subLines[s]
+                );
+              }
+            }
+
+            // Star icon (top), prohibited/skipped icon (middle), and milk/liquids icon (bottom) next to the box
+            const sideCenterX = marginX + boxW + 25;
+            const starCenterY = blockY + blockH / 2 + 18;
+            const skipCenterY = blockY + blockH / 2;
+            const liquidsCenterY = blockY + blockH / 2 - 18;
+
+            if (state.status === 'completed') {
+              stream.push('0.984 0.749 0.141 rg 0.851 0.467 0.024 RG 1.4 w');
+              stream.push(starPath(sideCenterX, starCenterY, 8.5, 3.7));
+              stream.push('B');
+            } else {
+              stream.push('1 1 1 rg 0.68 0.64 0.74 RG 1.1 w');
+              stream.push(starPath(sideCenterX, starCenterY, 8, 3.5));
+              stream.push('B');
+            }
+
+            const skipR = 7.2;
+            const slashOffset = skipR * 0.707;
+            if (state.status === 'skipped') {
+              stream.push('1 0.894 0.902 rg 0.882 0.114 0.282 RG 1.4 w');
+            } else {
+              stream.push('1 1 1 rg 0.68 0.64 0.74 RG 1.1 w');
+            }
+            stream.push(roundRectPath(sideCenterX - skipR, skipCenterY - skipR, skipR * 2, skipR * 2, skipR));
+            stream.push('B');
+            stream.push(
+              (sideCenterX - slashOffset).toFixed(2) + ' ' + (skipCenterY + slashOffset).toFixed(2) + ' m ' +
+              (sideCenterX + slashOffset).toFixed(2) + ' ' + (skipCenterY - slashOffset).toFixed(2) + ' l S'
+            );
+
+            // Milk glass icon at bottom
+            const glassTopY = liquidsCenterY + 6.5;
+            const glassBotY = liquidsCenterY - 6.5;
+            const milkTopY = liquidsCenterY + 1.5;
+            if (state.status === 'liquids') {
+              stream.push('0.878 0.949 0.996 rg 0.008 0.518 0.780 RG 1.4 w');
+            } else {
+              stream.push('1 1 1 rg 0.68 0.64 0.74 RG 1.1 w');
+            }
+            stream.push(
+              (sideCenterX - 5.5).toFixed(2) + ' ' + glassTopY.toFixed(2) + ' m ' +
+              (sideCenterX + 5.5).toFixed(2) + ' ' + glassTopY.toFixed(2) + ' l ' +
+              (sideCenterX + 4.0).toFixed(2) + ' ' + glassBotY.toFixed(2) + ' l ' +
+              (sideCenterX - 4.0).toFixed(2) + ' ' + glassBotY.toFixed(2) + ' l h B'
+            );
+            stream.push(
+              (sideCenterX - 4.8).toFixed(2) + ' ' + milkTopY.toFixed(2) + ' m ' +
+              (sideCenterX + 4.8).toFixed(2) + ' ' + milkTopY.toFixed(2) + ' l S'
+            );
+
+            cursorY = blockY - gap;
+          });
+
+          // Footer summary
+          drawPdfText(
+            stream,
+            'F1',
+            9.5,
+            [0.361, 0.325, 0.420],
+            marginX,
+            38,
+            'Summary: ' +
+              completedTotal +
+              ' of 6 completed  -  ' +
+              skippedTotal +
+              ' skipped  -  ' +
+              liquidsTotal +
+              ' liquids only  -  ' +
+              substitutedTotal +
+              ' substituted  -  Mindful Meals'
+          );
+
+          const streamData = stream.join('\n');
+          const encoder = new TextEncoder();
+          const streamBytes = encoder.encode(streamData);
+
+          const objects = [
+            '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+            '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+            '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+            '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+            '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+            '6 0 obj\n<< /Length ' + streamBytes.length + ' >>\nstream\n' + streamData + '\nendstream\nendobj\n'
+          ];
+
+          const header = '%PDF-1.4\n';
+          let pdfBody = header;
+          const offsets = [0];
+
+          for (let i = 0; i < objects.length; i++) {
+            offsets.push(encoder.encode(pdfBody).length);
+            pdfBody += objects[i];
+          }
+
+          const xrefOffset = encoder.encode(pdfBody).length;
+          let xref = 'xref\n0 ' + (objects.length + 1) + '\n';
+          xref += '0000000000 65535 f \n';
+          for (let j = 1; j < offsets.length; j++) {
+            xref += String(offsets[j]).padStart(10, '0') + ' 00000 n \n';
+          }
+
+          const trailer =
+            'trailer\n<< /Size ' +
+            (objects.length + 1) +
+            ' /Root 1 0 R >>\nstartxref\n' +
+            xrefOffset +
+            '\n%%EOF';
+
+          return encoder.encode(pdfBody + xref + trailer);
+        }
+
+        downloadPdfBtn.addEventListener('click', function () {
+          try {
+            const pdfBytes = buildDailyPdfBytes();
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const filename = 'Mindful-Meals-' + activeDateKey + '.pdf';
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 1500);
+
+            showToast('Downloaded ' + filename);
+          } catch (err) {
+            showToast('Could not export PDF. Please try again.');
+          }
+        });
+
+        // Initialize planner on first load
+        switchToDate(activeDateKey);
+      })();
+    </script>
+  </body>
+</html>
